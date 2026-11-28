@@ -1,0 +1,168 @@
+// O conteúdo que as três propostas partilham (cada uma arruma-o à sua maneira): os textos da marca, o pedido de
+// orçamento por email, a galeria de cada trabalho e as páginas legais. Tudo vem do Instagram e do Facebook da Alup4 e
+// do registo da empresa (fontes em content/*.json). A identificação NÃO vai no rodapé: Contactos, Termos e Privacidade.
+import { ralHtml, destinatariosHtml, DIREITOS, CNPD_URL, LIVRO_URL } from '../legal-comum/index.mjs';
+import {
+  MARCA, SERVICOS, OBRAS, esc, url, emailUrl, instagramUrl, mensagemInstagramUrl, facebookUrl, mapaUrl, FORA,
+  icone, foto, video, servico, ondeQuando, altObra, nomesServicos, quandoLongo,
+} from './util.mjs';
+
+const e = MARCA.empresa;
+const o = MARCA.oficina;
+
+// ——— factos curtos (cada proposta escolhe onde os põe, uma vez só) ———
+export const FACTOS = [
+  { id: 'oficina', icone: 'oficina', t: 'Fabrico próprio', d: 'Na nossa oficina em Figueiros, no Cadaval.' },
+  { id: 'materiais', icone: 'janela', t: 'Alumínio e PVC', d: 'Com ou sem corte térmico, à medida de cada vão.' },
+  { id: 'orcamento', icone: 'orcamento', t: 'Orçamento sem compromisso', d: 'Peça-o por email ou por mensagem.' },
+];
+
+export const SOBRE = {
+  titulo: 'Sobre nós',
+  frase: 'Uma empresa de caixilharia de alumínio e PVC, com oficina em Figueiros, no Cadaval.',
+  texto: [
+    `A Alup4 é a marca da ${e.nome.replace(/\.$/, '')}. Fazemos janelas, portas, portões, portas seccionadas, gradeamentos e pérgolas, e também escadotes de alumínio para a apanha da fruta.`,
+    'Cortamos, soldamos e montamos na nossa oficina, e somos nós que fazemos a montagem em obra. Com qualidade, profissionalismo e atenção ao detalhe em cada acabamento.',
+  ],
+  factos: [
+    { t: 'Oficina própria', d: 'em Figueiros, no Cadaval' },
+    { t: 'Alumínio e PVC', d: 'com ou sem corte térmico' },
+    { t: 'Fabrico e montagem', d: 'do corte ao último acabamento' },
+  ],
+  onde: 'Já montámos em Tomar, nas Caldas da Rainha e no Bombarral, entre outros sítios.',
+};
+
+export const CONTACTOS = {
+  titulo: 'Pedir orçamento',
+  frase: 'Diga-nos o que precisa e onde é a obra. Respondemos com um orçamento sem compromisso.',
+};
+
+/** Os canais de contacto (a Alup4 não tem telefone público: email, Instagram e Facebook). */
+export const CANAIS = () => [
+  { id: 'email', icone: 'email', t: 'Email', d: MARCA.email, href: emailUrl() },
+  { id: 'instagram', icone: 'instagram', t: 'Instagram', d: 'Enviar uma mensagem a @' + MARCA.instagram, href: mensagemInstagramUrl(), externo: true },
+  { id: 'facebook', icone: 'facebook', t: 'Facebook', d: 'Alup4', href: facebookUrl(), externo: true },
+];
+
+export const canalHtml = (c, classe) => `<a class="${classe}" href="${esc(c.href)}"${c.externo ? FORA : ''}>
+  <span class="${classe}__icone">${icone(c.icone)}</span>
+  <span class="${classe}__texto"><strong>${esc(c.t)}</strong><span>${esc(c.d)}</span></span>
+  ${icone(c.externo ? 'setaCanto' : 'seta', `icone ${classe}__seta`)}
+</a>`;
+
+/** A oficina: morada e a ligação para o mapa (numa página do Google Maps, sem mapa de terceiros no site). */
+export const oficinaHtml = (classe = 'oficina') => `<div class="${classe}">
+  <p class="${classe}__rotulo">${icone('pin')}A oficina</p>
+  <address class="${classe}__morada">${esc(o.morada)}<br>${esc(o.codigo)}, ${esc(o.concelho)}</address>
+  <a class="${classe}__mapa" href="${esc(mapaUrl())}"${FORA}>Como chegar ${icone('setaCanto')}</a>
+</div>`;
+
+/** A linha discreta com quem é a empresa (a lei pede acesso fácil; o rodapé não a leva). */
+export const identificacaoLinha = () => `<p class="identificacao-linha">${esc(e.nome)} · NIPC ${esc(e.nif)} · Sede: ${esc(e.morada)}</p>`;
+
+export const identificacao = () => `<ul class="identificacao">
+  <li><span>Empresa</span> ${esc(e.nome)} (sociedade por quotas)</li>
+  <li><span>NIPC</span> ${esc(e.nif)}, também o número de matrícula no registo comercial</li>
+  <li><span>Sede</span> ${esc(e.morada)}</li>
+  <li><span>Email</span> <a href="mailto:${esc(MARCA.email)}">${esc(MARCA.email)}</a></li>
+</ul>`;
+
+// ——— o pedido de orçamento (o site.js escreve o email e abre-o; nada fica guardado no site) ———
+export function formOrcamento({ classe = 'orcamento', titulo = 'O que precisa?' } = {}) {
+  const chips = SERVICOS.map((s) => `<label class="${classe}__chip"><input type="checkbox" name="servico" value="${esc(s.id)}" data-nome="${esc(s.curto)}"><span>${esc(s.curto)}</span></label>`).join('')
+    + `<label class="${classe}__chip"><input type="checkbox" name="servico" value="redes-mosquiteiras" data-nome="Redes mosquiteiras"><span>Redes mosquiteiras</span></label>`;
+  return `<form class="${classe}" data-orcamento data-email="${esc(MARCA.email)}" action="${esc(emailUrl())}" method="post" enctype="text/plain" novalidate>
+  <fieldset class="${classe}__grupo">
+    <legend class="${classe}__rotulo">${esc(titulo)}</legend>
+    <div class="${classe}__chips">${chips}</div>
+  </fieldset>
+  <div class="${classe}__campos">
+    <label class="${classe}__campo"><span class="${classe}__rotulo">Onde é a obra?</span><input name="local" type="text" autocomplete="address-level2" placeholder="Ex.: Cadaval" maxlength="80"></label>
+    <label class="${classe}__campo"><span class="${classe}__rotulo">O seu nome</span><input name="nome" type="text" autocomplete="name" maxlength="80"></label>
+  </div>
+  <label class="${classe}__campo"><span class="${classe}__rotulo">Telefone para lhe ligarmos <em>(opcional)</em></span><input name="telefone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20"></label>
+  <label class="${classe}__campo"><span class="${classe}__rotulo">Medidas e pormenores</span><textarea name="descricao" rows="4" maxlength="900" placeholder="Ex.: 2 janelas de correr de 1,20 x 1,00 m, em antracite, com corte térmico"></textarea></label>
+  <div class="${classe}__fim">
+    <button class="${classe}__enviar" type="submit">${icone('email')}<span>Enviar o pedido por email</span></button>
+    <p class="${classe}__nota">Abre o seu email com o pedido escrito, para juntar fotografias antes de enviar.</p>
+  </div>
+</form>`;
+}
+
+// ——— a galeria de cada trabalho (abre numa janela; o site.js copia o <template>) ———
+export function templatesObras({ classe = 'galeria' } = {}) {
+  return OBRAS.map((ob) => {
+    const fotos = ob.fotos.map((n, i) => `<figure class="${classe}__foto${ob.antes === n ? ` ${classe}__foto--antes` : ''}">
+      ${foto(n, { alt: altObra(ob, n, i), sizes: '(min-width: 900px) 56vw, 92vw' })}
+      ${ob.antes === n ? '<figcaption>Antes</figcaption>' : i === 0 && ob.antes ? '<figcaption>Depois</figcaption>' : ''}
+    </figure>`).join('');
+    const vid = ob.video ? `<figure class="${classe}__foto ${classe}__foto--video">${video(ob.video, { rotulo: `${ob.titulo} em vídeo` })}</figure>` : '';
+    const servs = ob.servicos.map((id) => `<li>${esc(servico(id).curto)}</li>`).join('');
+    return `<template id="obra-${ob.id}">
+  <div class="${classe}" data-galeria>
+    <div class="${classe}__fotos">${vid}${fotos}</div>
+    <div class="${classe}__texto">
+      <p class="${classe}__onde">${esc(ondeQuando(ob))}</p>
+      <h2 class="${classe}__titulo" id="obra-${ob.id}-titulo">${esc(ob.titulo)}</h2>
+      <p>${esc(ob.texto)}</p>
+      <ul class="${classe}__servicos">${servs}</ul>
+      <a class="${classe}__acao" href="${url('/contactos/')}#servico=${esc(ob.servicos[0])}">Pedir um orçamento parecido ${icone('seta')}</a>
+    </div>
+  </div>
+</template>`;
+  }).join('\n');
+}
+
+/** A janela onde os trabalhos se abrem (uma por página). */
+export const janelaObra = (classe = 'janela') => `<dialog class="${classe}" data-janela aria-label="Trabalho">
+  <button class="${classe}__fechar" type="button" data-fechar aria-label="Fechar">${icone('fechar')}</button>
+  <div class="${classe}__corpo" data-janela-corpo></div>
+</dialog>`;
+
+// ——— páginas legais (iguais nas três; noindex e fora do mapa do site) ———
+export const TERMOS = {
+  titulo: 'Termos e condições',
+  frase: 'As condições dos orçamentos e dos trabalhos da Alup4.',
+  html: () => `
+<h2>1. Quem somos</h2>
+${identificacao()}
+<h2>2. Orçamentos</h2>
+<p>Os orçamentos são gratuitos e sem compromisso. Fazemo-los a partir das medidas e das fotografias que nos envia, ou depois de vermos o local. Cada orçamento descreve o trabalho, os materiais, o prazo e o preço com IVA, e as condições de pagamento.</p>
+<h2>3. Fabrico e montagem</h2>
+<p>Os trabalhos são feitos à medida na nossa oficina e montados por nós. O que mudar depois do orçamento aceite (medidas, materiais, cores ou trabalhos a mais) fica combinado por escrito, com o preço, antes de ser feito.</p>
+<h2>4. Litígios e reclamações</h2>
+${ralHtml({ ambito: 'nacional' })}
+<p>Pode também usar o <a href="${LIVRO_URL}"${FORA}>Livro de Reclamações Eletrónico</a>.</p>`,
+};
+
+export const PRIVACIDADE = {
+  titulo: 'Política de privacidade',
+  frase: 'Que dados tratamos, para quê, e os seus direitos.',
+  html: () => `
+<h2>Quem trata os dados</h2>
+${identificacao()}
+<h2>Que dados e para quê</h2>
+<ul>
+  <li><strong>Pedidos de orçamento e mensagens:</strong> o nome, o contacto, o local da obra, as medidas, as fotografias e o que nos escreve por email, no Instagram ou no Facebook, para responder e fazer o orçamento (diligências pré-contratuais). Guardamos estas mensagens até 12 meses depois da última troca.</li>
+  <li><strong>Trabalhos:</strong> o nome, a morada da obra, o contacto e o NIF, para fazer o trabalho e passar as faturas (execução do contrato e obrigações fiscais). As faturas guardam-se 10 anos, como a lei fiscal obriga.</li>
+  <li><strong>Este site</strong> não usa cookies nem estatísticas. O formulário do orçamento não guarda nada: só escreve o email e abre-o no seu programa de email, onde decide se o envia.</li>
+</ul>
+<h2>A quem os damos</h2>
+${destinatariosHtml({ alojamento: 'github-pages', email: 'microsoft', instagram: true, facebookPage: true }, { formato: 'lista' })}
+<h2>Os seus direitos</h2>
+<div class="direitos">
+<p>Pode exercer os seus direitos por email (<a href="mailto:${esc(MARCA.email)}">${esc(MARCA.email)}</a>). Respondemos no prazo de um mês (RGPD, art. 12.º, n.º 3).</p>
+<ul>${DIREITOS.map((d) => `<li><strong>${esc(d.nome)}</strong>: ${esc(d.descricao)}</li>`).join('')}</ul>
+<p>Se achar que o tratamento não cumpre a lei, pode reclamar à Comissão Nacional de Proteção de Dados: <a href="${CNPD_URL}"${FORA}>cnpd.pt</a>.</p>
+</div>`,
+};
+
+export const ERRO = {
+  titulo: 'Esta página não existe.',
+  frase: 'Pode ter mudado de sítio. Volte ao início ou veja os nossos trabalhos.',
+};
+
+/** Os filtros da página dos trabalhos (só os serviços que têm trabalhos). */
+export const FILTROS = SERVICOS.filter((s) => OBRAS.some((ob) => ob.servicos.includes(s.id))).map((s) => ({ id: s.id, nome: s.curto }));
+
+export { SERVICOS, OBRAS, nomesServicos, quandoLongo };

@@ -1,0 +1,182 @@
+[
+  {
+    "id": "corte-termico",
+    "titulo": "Caixilharia com corte térmico",
+    "data": "2026-10",
+    "local": "",
+    "servicos": [
+      "janelas"
+    ],
+    "texto": "Janelas de alumínio com corte térmico num prédio de esquina, com os vãos curvos da fachada. Isolam do frio, do calor e do barulho, com mais conforto e menos gasto de energia.",
+    "fotos": [
+      "corte-termico-1",
+      "corte-termico-5",
+      "corte-termico-2",
+      "corte-termico-6",
+      "corte-termico-3",
+      "corte-termico-4"
+    ],
+    "_fonte": "publicação DebXjFSiGLU (13 out 2026)"
+  },
+  {
+    "id": "seccionado-tomar",
+    "titulo": "Portão seccionado, portas e janelas",
+    "data": "2025-09",
+    "local": "Tomar",
+    "servicos": [
+      "seccionadas",
+      "portas",
+      "janelas"
+    ],
+    "texto": "Portão seccionado verde-escuro com motor, porta de entrada branca e janelas interiores em alumínio numa moradia em Tomar.",
+    "fotos": [
+      "tomar-casa",
+      "tomar-seccionada",
+      "tomar-garagem",
+      "tomar-porta",
+      "tomar-janela",
+      "tomar-janela-2"
+    ],
+    "_fonte": "publicação DO_elU0iITi (24 set 2025): «Instalação de Portão Seccionado + portas e janelas interiores em alumínio»"
+  },
+  {
+    "id": "portoes-bombarral",
+    "titulo": "Portões de rua com chapa de 3 mm",
+    "data": "2025-10",
+    "local": "Vale Covo, Bombarral",
+    "servicos": [
+      "portoes"
+    ],
+    "texto": "Portão de carro de duas folhas e porta de entrada em alumínio antracite, com chapa de 3 milímetros, numa moradia nova em Vale Covo.",
+    "fotos": [
+      "bombarral-2",
+      "bombarral-1",
+      "bombarral-3",
+      "bombarral-4"
+    ],
+    "_fonte": "publicação DPUFN-oiI78 (2 out 2025), «Vale Covo (Bombarral)»"
+  },
+  {
+    "id": "gradeamentos-caldas",
+    "titulo": "Gradeamentos e pérgola",
+    "data": "2025-10",
+    "local": "Caldas da Rainha",
+    "servicos": [
+      "gradeamentos"
+    ],
+    "texto": "Gradeamentos de lâminas horizontais por cima do muro, à volta do jardim e da piscina, e a pérgola do terraço, fabricados e montados por nós.",
+    "fotos": [
+      "caldas-2",
+      "caldas-1",
+      "caldas-3",
+      "caldas-4"
+    ],
+    "_fonte": "publicação DPQ9WCeiCKk (1 out 2025), «Caldas da Rainha»"
+  },
+  {
+    "id": "garagem",
+    "titulo": "Porta de garagem: antes e depois",
+    "data": "2025-10",
+    "local": "",
+    "servicos": [
+      "seccionadas"
+    ],
+    "texto": "Uma porta de garagem antiga, de madeira, trocada por uma porta seccionada cinzenta.",
+    "fotos": [
+      "garagem-depois",
+      "garagem-antes"
+    ],
+    "antes": "garagem-antes",
+    "_fonte": "destaque «Portões», histórias de 2 out 2025 («Antes...» / «depois..»)"
+  },
+  {
+    "id": "portoes-abrir",
+    "titulo": "Portões de abrir",
+    "data": "2026-07",
+    "local": "",
+    "servicos": [
+      "portoes"
+    ],
+    "texto": "Portões de abrir em alumínio, com chapa lisa em baixo e lâminas em cima, acabados ao pormenor na nossa oficina.",
+    "fotos": [
+      "portao-abrir",
+      "portao-madeira-montagem",
+      "portao-madeira",
+      "portao-oficina",
+      "portoes-brancos",
+      "portoes-por-lacar"
+    ],
+    "video": "oficina",
+    "_fonte": "reel DbFj2aBouX1 (22 jul 2026): «Acabamento ao detalhe ✅ Portões de abrir»; destaque «Portões»"
+  },
+  {
+    "id": "escadote",
+    "titulo": "Escadote de fruta",
+    "data": "2026-07",
+    "local": "",
+    "servicos": [
+      "escadotes"
+    ],
+    "texto": "Um escadote de alumínio para a apanha da fruta, feito à medida: cortado, soldado e montado na nossa oficina, passo a passo.",
+    "fotos": [
+      "escadote"
+    ],
+    "video": "escadote",
+    "_fonte": "reel DbVbg_DoXCi (28 jul 2026)"
+  },
+  {
+    "id": "portas",
+    "titulo": "Portas de entrada",
+    "data": "2026-10",
+    "local": "",
+    "servicos": [
+      "portas"
+    ],
+    "texto": "Portas de alumínio feitas na nossa oficina: lisas, com frisos, com vidro ou com puxador vertical em inox, em antracite, branco ou laranja.",
+    "fotos": [
+      "porta-antracite",
+      "porta-laranja",
+      "porta-vidro",
+      "porta-linhas",
+      "porta-branca",
+      "porta-vidro-fosco"
+    ],
+    "_fonte": "destaque «Portas» (set 2025 a out 2026)"
+  },
+  {
+    "id": "escadas",
+    "titulo": "Guardas de escada",
+    "data": "2026-09",
+    "local": "",
+    "servicos": [
+      "gradeamentos"
+    ],
+    "texto": "Guardas de escada em alumínio, por dentro e por fora de casa, e gradeamentos fabricados na nossa oficina.",
+    "fotos": [
+      "gradeamento-interior",
+      "gradeamento-escada",
+      "gradeamento-oficina",
+      "pergola"
+    ],
+    "video": "gradeamento",
+    "_fonte": "destaque «Gradeamentos» (jun a set 2026)"
+  },
+  {
+    "id": "janelas",
+    "titulo": "Janelas de alumínio e PVC",
+    "data": "2026-01",
+    "local": "",
+    "servicos": [
+      "janelas"
+    ],
+    "texto": "Janelas oscilobatentes e de correr, em PVC branco, em antracite e a imitar madeira, prontas na oficina antes de seguirem para a obra.",
+    "fotos": [
+      "janelas-casa-nova",
+      "janela-madeira",
+      "janela-pvc",
+      "janela-antracite",
+      "janela-obra"
+    ],
+    "_fonte": "destaques «Janelas» (set 2025 a jan 2026) e «✅»"
+  }
+]

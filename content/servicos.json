@@ -1,0 +1,93 @@
+[
+  {
+    "id": "janelas",
+    "nome": "Janelas e portas de varanda",
+    "curto": "Janelas",
+    "frase": "Caixilharia de alumínio, com ou sem corte térmico, e de PVC, feita à medida de cada vão.",
+    "texto": "Com corte térmico, a janela isola melhor do frio, do calor e do barulho, e a casa fica mais confortável e gasta menos energia. Fazemos janelas e portas de varanda de abrir, oscilobatentes e de correr, em branco, antracite, castanho ou a imitar madeira, e também fechamos varandas e outros espaços.",
+    "foto": "corte-termico-5",
+    "alt": "Janelas de alumínio castanhas com corte térmico, vistas de dentro de uma sala acabada de pintar",
+    "fotos": [
+      "tomar-janela",
+      "janela-madeira",
+      "janela-pvc",
+      "corte-termico-1"
+    ],
+    "_fonte": "publicação DebXjFSiGLU (13 out 2026): «caixilharia de alumínio com sistema de corte térmico, garantindo um excelente isolamento térmico e acústico, maior conforto e eficiência»; bio: «Caixilharia de Alumínio & PVC»; destaque «Janelas» (oscilobatente de PVC branco, imitação de madeira, antracite); destaque «✅»: «Deseja fechar algum espaço?»"
+  },
+  {
+    "id": "portoes",
+    "nome": "Portões",
+    "curto": "Portões",
+    "frase": "Portões de rua e de abrir em alumínio, feitos na nossa oficina e lacados antes de seguirem para a obra.",
+    "texto": "Cada portão é desenhado para o muro e para a casa: chapa lisa de 3 mm, lâminas horizontais ou réguas a imitar madeira, com porta de entrada ao lado ou portão de carro de duas folhas.",
+    "foto": "portao-abrir",
+    "alt": "Portão de alumínio com lâminas horizontais, acabado de soldar na oficina da Alup4",
+    "fotos": [
+      "bombarral-2",
+      "portao-madeira",
+      "portao-antracite",
+      "portoes-brancos"
+    ],
+    "_fonte": "publicações DPUFN-oiI78 («Portões de rua em alumínio com chapa de 3 milímetros») e DbFj2aBouX1 («Portões de abrir»); destaque «Portões» («Prontos para ir lacar», réguas a imitar madeira, antracite, branco)"
+  },
+  {
+    "id": "seccionadas",
+    "nome": "Portas seccionadas",
+    "curto": "Portas seccionadas",
+    "frase": "Portões de garagem seccionados, com motor, que sobem junto ao teto.",
+    "texto": "A porta seccionada abre para cima e fica rente ao teto da garagem, por isso não ocupa espaço à frente nem dentro. Trocamos portas antigas por seccionadas e montamos o motor.",
+    "foto": "tomar-seccionada",
+    "alt": "Portão seccionado verde-escuro numa garagem em Tomar",
+    "fotos": [
+      "tomar-garagem",
+      "garagem-depois",
+      "casa-moderna"
+    ],
+    "_fonte": "publicação DO_elU0iITi («Instalação de Portão Seccionado»; motor no teto da garagem na 4.ª fotografia); bio: «Portas Seccionadas»; destaque «Portões»: «Antes...» / «depois..» (porta de madeira trocada por seccionada)"
+  },
+  {
+    "id": "portas",
+    "nome": "Portas de entrada e interiores",
+    "curto": "Portas",
+    "frase": "Portas de alumínio lisas, com vidro ou com puxador vertical, de entrada e de interior.",
+    "texto": "Portas de entrada e portas interiores em alumínio, feitas à medida, em branco, antracite ou noutra cor: lisas, com frisos, com vidro fosco ou com puxador vertical em inox.",
+    "foto": "porta-antracite",
+    "alt": "Porta de entrada de alumínio antracite com puxador vertical em inox",
+    "fotos": [
+      "tomar-porta",
+      "porta-laranja",
+      "porta-vidro",
+      "porta-linhas"
+    ],
+    "_fonte": "publicação DO_elU0iITi («portas e janelas interiores em alumínio»); destaque «Portas» (branca almofadada, antracite com puxador vertical, laranja, com vidro, com frisos)"
+  },
+  {
+    "id": "gradeamentos",
+    "nome": "Gradeamentos e pérgolas",
+    "curto": "Gradeamentos",
+    "frase": "Gradeamentos para muros, escadas e varandas, e pérgolas de alumínio.",
+    "texto": "Fazemos o fabrico e a montagem: gradeamentos de lâminas por cima do muro, guardas de escada por dentro e por fora de casa, e pérgolas com réguas a imitar madeira.",
+    "foto": "caldas-3",
+    "alt": "Gradeamento de lâminas horizontais antracite por cima de um muro branco, nas Caldas da Rainha",
+    "fotos": [
+      "gradeamento-interior",
+      "gradeamento-escada",
+      "pergola",
+      "caldas-2"
+    ],
+    "_fonte": "publicação DPQ9WCeiCKk («Mais um fabrico e montagem de Gradeamentos e pérgolas», Caldas da Rainha); destaque «Gradeamentos»"
+  },
+  {
+    "id": "escadotes",
+    "nome": "Escadotes de fruta",
+    "curto": "Escadotes de fruta",
+    "frase": "Escadotes de alumínio para a apanha da fruta, feitos à medida e soldados na nossa oficina.",
+    "texto": "Cada escadote é feito para o trabalho de quem o encomenda: resistente, funcional e duradouro. Cortamos, soldamos e montamos tudo na oficina, passo a passo.",
+    "foto": "escadote",
+    "alt": "Escadote de alumínio para a apanha da fruta, acabado, à porta da oficina",
+    "fotos": [],
+    "video": "escadote",
+    "_fonte": "reel DbVbg_DoXCi (28 jul 2026): «Cada escadote é preparado para responder às necessidades do cliente, garantindo um resultado resistente, funcional e duradouro. Se procura escadotes de fruta feitos à medida…»"
+  }
+]
