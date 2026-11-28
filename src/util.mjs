@@ -95,10 +95,10 @@ const ICONES = {
 };
 export const icone = (nome, classe = 'icone') => `<svg class="${classe}" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">${ICONES[nome]}</svg>`;
 
-/** O logótipo deles («ALU·P4» com o boneco), recortado do cartão final do vídeo, sem redesenhar. */
+/** O logótipo deles («ALU·P4» com o boneco) em vetor: decalcado cor a cor do cartão final do reel do escadote, sem
+ *  redesenhar (_cliente/ferramentas/logo-vetor.py; coincidência ≥ 95 % com o original nas letras). */
 export function logotipo({ classe = 'logo', largura = 170, alt = 'Alup4' } = {}) {
-  const srcset = [200, 320, 480, 643].map((w) => `${asset(`/assets/marca/logo-${w}.png`)} ${w}w`).join(', ');
-  return `<img class="${classe}" src="${asset('/assets/marca/logo-320.png')}" srcset="${srcset}" sizes="${largura}px" width="643" height="176" alt="${esc(alt)}">`;
+  return `<img class="${classe}" src="${asset('/assets/marca/logo.svg')}" width="638" height="171" alt="${esc(alt)}">`;
 }
 
 export const ANO = 2026;

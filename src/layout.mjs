@@ -69,7 +69,7 @@ export function ldInicio() {
     { '@context': 'https://schema.org', '@type': 'WebSite', name: MARCA.nome, url: absoluto('/') },
     {
       '@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', name: MARCA.nome, legalName: MARCA.empresa.nome,
-      description: MARCA.descricao, url: absoluto('/'), logo: absolutoAsset('/assets/marca/logo-643.png'), image: absolutoAsset('/assets/marca/partilha-a.jpg'),
+      description: MARCA.descricao, url: absoluto('/'), logo: absolutoAsset('/assets/marca/logo-1280.png'), image: absolutoAsset('/assets/marca/partilha-a.jpg'),
       email: MARCA.email, vatID: `PT${MARCA.empresa.nif}`, slogan: MARCA.lema,
       address: { '@type': 'PostalAddress', streetAddress: o.morada, postalCode: o.codigo.split(' ')[0], addressLocality: 'Figueiros', addressRegion: o.concelho, addressCountry: 'PT' },
       sameAs: [instagramUrl(), facebookUrl(), tiktokUrl()],

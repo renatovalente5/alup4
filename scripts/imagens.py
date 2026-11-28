@@ -36,7 +36,8 @@ for f in sorted(os.listdir(d)):
 
 json.dump(manifesto, open(os.path.join(RAIZ, 'content', 'imagens.json'), 'w'), indent=1, ensure_ascii=False)
 
-# Cartões de partilha: o logótipo inteiro («ALU·P4» e o boneco) ao centro, ao tamanho do desenho (nunca aumentado).
+# Cartões de partilha: o logótipo inteiro («ALU·P4» e o boneco) ao centro (media/marca/logo.png, 760 px, desenhado do
+# vetor pelo _cliente/ferramentas/marca.sh).
 M = os.path.join(RAIZ, 'assets', 'marca')
 logo = Image.open(os.path.join(RAIZ, 'media', 'marca', 'logo.png')).convert('RGBA')
 
