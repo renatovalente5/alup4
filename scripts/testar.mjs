@@ -91,6 +91,19 @@ for (const f of paginas) {
   if (!/Livro de Reclamações/.test(rodape)) falha(f, 'sem o Livro de Reclamações no rodapé');
   const depois = h.slice(h.indexOf('</footer>') + 9).replace(/<aside class="propostas"[\s\S]*?<\/aside>/, '').replace(/\s+/g, '');
   if (depois !== '</body></html>') falha(f, `há coisas depois do rodapé: ${depois.slice(0, 60)}`);
+  // à marca só foram a B e a C: nelas, nada leva à A (as ligações ficam dentro da proposta; os ficheiros partilhados
+  // estão em /assets/) e a barrinha não mostra a A
+  const prop = /propostas\/([bc])\//.exec(f);
+  if (prop) {
+    const minha = `${base}/propostas/${prop[1]}/`;
+    for (const [, href] of h.matchAll(/href="([^"]+)"/g)) {
+      if (/^(https?:|mailto:|tel:|#)/.test(href) || href.includes('/assets/')) continue;
+      if (!href.startsWith(minha) && !/^\/propostas\/[bc]\//.test(href.slice(base.length))) falha(f, `leva à A: ${href}`);
+    }
+  }
+  const barra = (h.match(/<aside class="propostas"[\s\S]*?<\/aside>/) || [''])[0];
+  if (/<strong>A<\/strong>/.test(barra)) falha(f, 'a barrinha mostra a A (à marca só foram a B e a C)');
+  if (!prop && barra) falha(f, 'a A não leva barrinha');
   const main = (h.match(/<main[\s\S]*?<\/main>/) || [''])[0];
   if (/class="lr-/.test(main) && !/termos/.test(f)) falha(f, 'o Livro de Reclamações só vai no rodapé');
 }

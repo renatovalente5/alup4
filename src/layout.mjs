@@ -4,7 +4,8 @@ import { CFG, MARCA, esc, asset, absoluto, absolutoAsset, instagramUrl, facebook
 export const PROPOSTAS = { a: 'Perfil', b: 'Oficina', c: 'Medida' };
 
 function propostas(caminho) {
-  if (!CFG.previa || !CFG.propostas || Object.keys(CFG.propostas).length < 2) return '';
+  // só aparece nas propostas que estão na barrinha (as que foram à marca), e com pelo menos duas
+  if (!CFG.previa || !CFG.propostas || Object.keys(CFG.propostas).length < 2 || !(CFG.variante in CFG.propostas)) return '';
   const links = Object.entries(CFG.propostas).map(([v, base]) => {
     const atual = v === CFG.variante;
     return `<a href="${base}${caminho}"${atual ? ' aria-current="true"' : ''}><strong>${v.toUpperCase()}</strong> ${esc(PROPOSTAS[v])}</a>`;
