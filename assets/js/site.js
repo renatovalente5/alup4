@@ -160,7 +160,8 @@
       if (tel) linhas.push('• Telefone: ' + tel);
       if (nome) linhas.push('', 'Obrigado,', nome);
       var assunto = 'Pedido de orçamento' + (servs.length ? ' — ' + servs.join(', ') : '');
-      location.href = 'mailto:' + email + '?subject=' + encodeURIComponent(assunto) + '&body=' + encodeURIComponent(linhas.join('\n'));
+      var destino = 'mailto:' + email + '?subject=' + encodeURIComponent(assunto) + '&body=' + encodeURIComponent(linhas.join('\n'));
+      (window.__abrirEmail || function (u) { location.href = u; })(destino); // o gancho só existe nas provas
     });
   }
 

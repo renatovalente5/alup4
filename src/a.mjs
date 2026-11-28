@@ -22,7 +22,7 @@ function cabecalho(pg) {
     <a class="topo__marca" href="${url('/')}" aria-label="Alup4, página inicial">${logotipo({ classe: 'topo__logo', largura: 168 })}</a>
     <nav class="topo__nav" aria-label="Principal">${links}<a href="${url('/contactos/')}"${atual(pg, '/contactos/')}>Contactos</a></nav>
     <a class="botao botao--vermelho topo__cta" href="${url('/contactos/')}">Pedir orçamento</a>
-    <button class="topo__menu" type="button" data-menu-botao aria-expanded="false" aria-controls="menu">${icone('menu')}<span class="sr">Abrir o menu</span></button>
+    <button class="topo__menu" type="button" data-menu-botao aria-expanded="false" aria-controls="menu">${icone('menu', 'icone icone-abrir')}${icone('fechar', 'icone icone-fechar')}<span class="sr">Menu</span></button>
   </div>
   <div class="menu" id="menu" data-menu hidden>
     <nav class="menu__nav" aria-label="Menu">

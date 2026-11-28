@@ -4,3 +4,4 @@ _propostas/
 node_modules/
 .DS_Store
 *.tmp
+_site-*/
