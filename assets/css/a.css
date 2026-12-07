@@ -260,6 +260,11 @@ main > * { width: min(var(--largura), 100% - 2 * var(--margem)); margin-inline: 
 .orcamento__campo { display: block; }
 .orcamento input[type="text"], .orcamento input[type="tel"], .orcamento textarea { width: 100%; padding: 13px 15px; border-radius: var(--raio-p); border: 1.5px solid var(--linha); background: #fff; line-height: 1.4; }
 .orcamento input:focus, .orcamento textarea:focus { outline: none; border-color: var(--azul); box-shadow: 0 0 0 3px rgb(0 74 140 / .15); }
+/* Com o telemóvel em modo escuro, o browser pintaria de escuro o preenchimento automático: fica como no modo claro. */
+@media (prefers-color-scheme: dark) {
+  .orcamento input:-webkit-autofill, .orcamento textarea:-webkit-autofill { -webkit-text-fill-color: #000; caret-color: #000; box-shadow: inset 0 0 0 100vmax #e8f0fe; }
+  .orcamento input:-webkit-autofill:focus, .orcamento textarea:-webkit-autofill:focus { box-shadow: 0 0 0 3px rgb(0 74 140 / .15), inset 0 0 0 100vmax #e8f0fe; }
+}
 .orcamento__fim { display: flex; flex-direction: column; gap: 10px; }
 .orcamento__enviar { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 26px; border-radius: 999px; background: var(--vermelho); color: #fff; font-weight: 600; font-size: 17px; transition: background .18s; }
 .orcamento__enviar:hover { background: var(--vermelho-2); }
