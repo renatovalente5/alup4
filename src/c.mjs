@@ -6,11 +6,11 @@
 import { livroReclamacoes } from '../legal-comum/index.mjs';
 import {
   MARCA, SERVICOS, OBRAS, esc, url, icone, foto, video, logotipo, emailUrl, instagramUrl, facebookUrl, tiktokUrl, FORA,
-  ondeQuando, quando, obra, ANO, jpgDe,
+  nomesServicos, obra, ANO, jpgDe, telUrl,
 } from './util.mjs';
 import {
   SOBRE, CONTACTOS, CANAIS, canalHtml, oficinaHtml, identificacaoLinha, formOrcamento, templatesObras, janelaObra,
-  TERMOS, PRIVACIDADE, ERRO, FILTROS,
+  TERMOS, PRIVACIDADE, ERRO, FILTROS, NOTA_CHAMADA,
 } from './conteudo.mjs';
 import { ldInicio, ldMigalhas } from './layout.mjs';
 
@@ -61,14 +61,15 @@ function rodape() {
       <h2>Contacto</h2>
       <ul>
         <li><a href="${url('/contactos/')}">Pedir orçamento</a></li>
+        <li><a href="${telUrl()}">${esc(MARCA.telefone)}</a> ${NOTA_CHAMADA}</li>
         <li><a href="${emailUrl()}">${esc(MARCA.email)}</a></li>
         <li><span>Oficina em ${esc(MARCA.zona)}</span></li>
       </ul>
     </div>
   </div>
   <div class="rodape__fim" data-rodape-fim>
-    <p>© ${ANO} ${esc(MARCA.nome)}</p>
-    <nav aria-label="Informação legal"><a href="${url('/termos/')}">Termos e condições</a><a href="${url('/privacidade/')}">Política de privacidade</a>${livroReclamacoes()}</nav>
+    <p class="rodape__copy">© ${ANO} ${esc(MARCA.nome)}</p>
+    <nav class="rodape__legais" aria-label="Informação legal"><a href="${url('/termos/')}">Termos e condições</a><a href="${url('/privacidade/')}">Política de privacidade</a>${livroReclamacoes()}</nav>
   </div>
 </footer>`;
 }
@@ -80,12 +81,14 @@ const seta = icone('seta');
 // Capas mais limpas do que a primeira fotografia da publicação (a janela mostra-as todas, pela ordem delas).
 const CAPAS = { 'portoes-bombarral': 'bombarral-1' };
 
-// «Sítio · data», com a data agarrada ao ponto (se partir, parte no sítio e não deixa o «·» sozinho no fim da linha).
-const ondeQuandoHtml = (o) => (o.local ? `${esc(o.local)}<span class="obra__data">&nbsp;· ${esc(quando(o.data))}</span>` : esc(ondeQuando(o)));
+// Em todos os cartões o mesmo: o serviço e, quando se sabe, o sítio («Portões · Vale Covo, Bombarral»). As datas ficam
+// só na janela: metade das obras (as fotografias do WhatsApp) não as tem. O «·» fica agarrado às duas palavras do lado
+// (nunca sozinho no fim da linha), e o resto parte normalmente (num cartão estreito do telemóvel não pode ir inteiro).
+const servicoOndeHtml = (o) => `${esc(nomesServicos(o)[0])}${o.local ? `&nbsp;·&nbsp;${esc(o.local)}` : ''}`;
 
 const cartaoObra = (o, { capa = CAPAS[o.id] || o.fotos[0], botao = false, sizes }) => {
   const dentro = `<span class="obra__foto">${foto(capa, { alt: '', sizes })}${o.video ? `<span class="obra__video">${icone('play')}Vídeo</span>` : ''}</span>
-  <span class="obra__texto"><strong>${esc(o.titulo)}</strong><span>${ondeQuandoHtml(o)}</span></span>`;
+  <span class="obra__texto"><strong>${esc(o.titulo)}</strong><span>${servicoOndeHtml(o)}</span></span>`;
   return botao
     ? `<button class="obra" type="button" data-abrir-obra="${o.id}" aria-haspopup="dialog">${dentro}</button>`
     : `<a class="obra" href="${url('/trabalhos/')}#obra=${o.id}">${dentro}</a>`;
@@ -100,22 +103,22 @@ const topoPagina = (titulo, frase, extra = '') => `<section class="pagina-topo">
 // A faixa da capa: cinco mosaicos de alturas diferentes, o mais alto ao meio (o vídeo da oficina). No telemóvel ficam os
 // três do meio.
 const TIRAS = [
-  ['tomar-janela-2', 'Janela branca de duas folhas numa casa em Tomar, com vista para o campo'],
-  ['tomar-casa', 'Moradia em Tomar com o portão seccionado verde e as janelas montados pela Alup4'],
+  ['correr-1', 'Sala com tetos de madeira e janelas de correr de alumínio do chão ao teto'],
+  ['laminas-1', 'Portão e vedação de lâminas horizontais em alumínio antracite numa moradia nova'],
   null,
-  ['caldas-1', 'Gradeamento de lâminas antracite por cima de um muro branco, nas Caldas da Rainha'],
-  ['porta-antracite', 'Porta de entrada de alumínio antracite com puxador vertical em inox'],
+  ['seccionado-madeira-1', 'Portão seccionado a imitar madeira numa moradia de paredes cor de laranja'],
+  ['porta-madeira', 'Porta de entrada de alumínio a imitar madeira, com puxador vertical e vidro fosco ao lado'],
 ];
 
-// Os trabalhos da fila (com a fotografia de capa de cada um, diferente das da faixa da capa).
+// Os trabalhos da fila (com a fotografia de capa de cada um, diferente das da faixa da capa e das dos serviços).
 const OBRAS_INICIO = [
-  ['seccionado-tomar', 'tomar-seccionada'],
-  ['gradeamentos-caldas', 'caldas-2'],
+  ['seccionados-madeira', 'seccionado-madeira-2'],
+  ['moradia-piscina', 'piscina-3'],
+  ['casa-verde', 'verde-1'],
+  ['guardas-vidro', 'vidro-1'],
+  ['portoes-laminas', 'laminas-2'],
   ['corte-termico', 'corte-termico-1'],
-  ['portoes-bombarral', 'bombarral-1'],
-  ['garagem', 'garagem-depois'],
-  ['portas', 'porta-laranja'],
-  ['escadas', 'gradeamento-interior'],
+  ['pergolas', 'pergola-vidro-1'],
 ];
 
 function inicio() {
@@ -138,7 +141,7 @@ function inicio() {
 <section class="capa">
   <p class="selo">${esc(MARCA.zona)}</p>
   <h1>Caixilharia à medida, do corte à montagem.</h1>
-  <p class="capa__frase">Janelas e portas de alumínio e PVC, portões, portas seccionadas, gradeamentos e pérgolas, feitos na nossa oficina.</p>
+  <p class="capa__frase">28 anos de experiência em caixilharia: janelas e portas de alumínio e PVC, portões, portas seccionadas, gradeamentos e pérgolas, feitos na nossa oficina.</p>
   <div class="botoes">
     <a class="botao botao--marinho botao--grande" href="${url('/contactos/')}">Pedir orçamento</a>
     <a class="botao botao--branco botao--grande" href="${url('/trabalhos/')}">Ver trabalhos</a>
@@ -155,7 +158,7 @@ function inicio() {
     <div class="separadores__lista" role="tablist" aria-label="Serviços">${separadores}</div>
   ${paineis}
   </div>
-  <p class="secao__nota">${icone('rede')}Também fazemos redes mosquiteiras.</p>
+  <p class="secao__nota">${icone('rede')}Também fazemos ${esc(MARCA.tambem)}.</p>
 </section>
 
 <section class="secao" aria-labelledby="t-trabalhos" data-fila>
@@ -186,7 +189,7 @@ function servicos() {
 </article>`).join('\n');
   return `${topoPagina('Serviços', 'Alumínio e PVC à medida de cada obra: fabricamos na nossa oficina e somos nós que montamos.')}
 <div class="servicos">${cartoes}</div>
-<p class="servicos-extra"><span class="servicos-extra__icone">${icone('rede')}</span><span>Também fazemos <strong>redes mosquiteiras</strong>, à medida das janelas e das portas.</span></p>`;
+<p class="servicos-extra"><span class="servicos-extra__icone">${icone('rede')}</span><span>Também fazemos <strong>${esc(MARCA.tambem)}</strong>.</span></p>`;
 }
 
 function trabalhos() {

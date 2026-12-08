@@ -1,11 +1,12 @@
-// Confere o site construído (_site/, as propostas): ligações, âncoras e ficheiros que existem, título, descrição e
-// partilha em cada página, noindex na pré-visualização, o email certo em todas as ligações mailto, o rodapé sem os
-// dados da empresa, o Livro de Reclamações em todas as páginas, nada de «undefined» e nenhuma das frases que a lei
-// proíbe (legal-comum). Corre depois de construir:  node scripts/testar.mjs [_site] [/base]
+// Confere o site construído (_site/: a proposta C, sozinha na raiz): ligações, âncoras e ficheiros que existem, título,
+// descrição e partilha em cada página, noindex na pré-visualização, o email certo em todas as ligações mailto, o
+// telefone sempre com a nota da chamada, o rodapé sem os dados da empresa, o Livro de Reclamações em todas as páginas,
+// nada de «undefined» e nenhuma das frases que a lei proíbe (legal-comum). Corre depois de construir:  node scripts/testar.mjs [_site] [/base]
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { procurarFrasesProibidas } from '../legal-comum/index.mjs';
+import { REENCAMINHAR } from '../src/reencaminhar.mjs';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const site = join(raiz, process.argv[2] || '_site');
@@ -14,15 +15,22 @@ const marca = JSON.parse(readFileSync(join(raiz, 'content/marca.json'), 'utf8'))
 const erros = [];
 const falha = (f, m) => erros.push(`${f.replace(site, '') || '/'}: ${m}`);
 
+// as páginas e os reencaminhamentos das moradas antigas (reconhecidos pela marca que levam, nunca pelo que lhes falta)
+const STUB = '<meta name="generator" content="redirect-stub">';
 const paginas = [];
+const stubs = [];
 (function andar(d) {
   for (const n of readdirSync(d)) {
     const f = join(d, n);
-    if (statSync(f).isDirectory()) { if (n !== 'assets') andar(f); } else if (n.endsWith('.html')) paginas.push(f);
+    if (statSync(f).isDirectory()) { if (n !== 'assets') andar(f); } else if (n.endsWith('.html')) (readFileSync(f, 'utf8').includes(STUB) ? stubs : paginas).push(f);
   }
 })(site);
-const variantes = ['a', ...['b', 'c'].filter((v) => existsSync(join(site, 'propostas', v, 'index.html')))];
-if (paginas.length !== 8 * variantes.length) falha(site, `esperava ${8 * variantes.length} páginas (${variantes.length} propostas × 8), há ${paginas.length}`);
+// a proposta que está na raiz (a C desde 8 dez 2026), lida da classe do <html> da página inicial
+const variante = (readFileSync(join(site, 'index.html'), 'utf8').match(/<html lang="pt-PT" class="v-([a-c])"/) || [])[1];
+if (variante !== 'c') falha(site, `a raiz devia ser a proposta C, é «${variante}»`);
+if (paginas.length !== 8) falha(site, `esperava 8 páginas, há ${paginas.length}`);
+for (const f of paginas) if (f.startsWith(join(site, 'propostas') + '/')) falha(f, 'em propostas/ só há reencaminhamentos (a C vive na raiz)');
+const numero = marca.telefone.replace(/\s/g, '');
 
 const semBase = (c) => (base && c.startsWith(base) ? c.slice(base.length) || '/' : c);
 const ficheiroDe = (href) => {
@@ -91,24 +99,34 @@ for (const f of paginas) {
   if (!/Livro de Reclamações/.test(rodape)) falha(f, 'sem o Livro de Reclamações no rodapé');
   const depois = h.slice(h.indexOf('</footer>') + 9).replace(/<aside class="propostas"[\s\S]*?<\/aside>/, '').replace(/\s+/g, '');
   if (depois !== '</body></html>') falha(f, `há coisas depois do rodapé: ${depois.slice(0, 60)}`);
-  // à marca só foram a B e a C: nelas, nada leva à A (as ligações ficam dentro da proposta; os ficheiros partilhados
-  // estão em /assets/) e a barrinha não mostra a A
-  const prop = /propostas\/([bc])\//.exec(f);
-  if (prop) {
-    const minha = `${base}/propostas/${prop[1]}/`;
-    for (const [, href] of h.matchAll(/href="([^"]+)"/g)) {
-      if (/^(https?:|mailto:|tel:|#)/.test(href) || href.includes('/assets/')) continue;
-      if (!href.startsWith(minha) && !/^\/propostas\/[bc]\//.test(href.slice(base.length))) falha(f, `leva à A: ${href}`);
-    }
+  if (/<aside class="propostas"/.test(h)) falha(f, 'com uma só proposta não há barrinha das propostas');
+  // o telefone à vista leva sempre a nota da chamada (DL 59/2021)
+  for (const m of texto.matchAll(new RegExp(numero.replace(/(\d{3})(\d{3})(\d{3})/, '$1\\s?$2\\s?$3'), 'g'))) {
+    if (!/\(Chamada para (a )?rede móvel nacional\)/.test(texto.slice(m.index, m.index + 70))) falha(f, 'telefone à vista sem a nota «(Chamada para a rede móvel nacional)»');
   }
-  const barra = (h.match(/<aside class="propostas"[\s\S]*?<\/aside>/) || [''])[0];
-  if (/<strong>A<\/strong>/.test(barra)) falha(f, 'a barrinha mostra a A (à marca só foram a B e a C)');
-  if (!prop && barra) falha(f, 'a A não leva barrinha');
+  for (const [, href] of h.matchAll(/href="(tel:[^"]+)"/g)) if (href !== `tel:+351${numero}`) falha(f, `telefone errado: ${href}`);
   const main = (h.match(/<main[\s\S]*?<\/main>/) || [''])[0];
   if (/class="lr-/.test(main) && !/termos/.test(f)) falha(f, 'o Livro de Reclamações só vai no rodapé');
 }
-for (const v of variantes) if (!existsSync(join(site, 'assets/css', v + '.css'))) falha(site, `falta assets/css/${v}.css`);
+if (!existsSync(join(site, 'assets/css/c.css'))) falha(site, 'falta assets/css/c.css');
+
+// os reencaminhamentos: exatamente as moradas da lista (nos dois sentidos), cada um para a página certa, que existe, com
+// a mesma morada no <a> (que o script lê) e no refresh, letra a letra
+const moradaDe = (f) => '/' + f.slice(site.length + 1).replace(/index\.html$/, '');
+const feitos = new Map(stubs.map((f) => [moradaDe(f), f]));
+for (const de of Object.keys(REENCAMINHAR)) if (!feitos.has(de)) falha(site, `falta o reencaminhamento de ${de}`);
+for (const [de, f] of feitos) {
+  if (!(de in REENCAMINHAR)) { falha(f, 'reencaminhamento fora da lista do src/reencaminhar.mjs'); continue; }
+  const h = readFileSync(f, 'utf8');
+  const ir = (h.match(/<a id="ir" href="([^"]+)"/) || [])[1];
+  const refresh = (h.match(/<meta http-equiv="refresh" content="0; url=([^"]+)">/) || [])[1];
+  if (ir !== `${base}${REENCAMINHAR[de]}`) falha(f, `devia ir para ${base}${REENCAMINHAR[de]}, vai para ${ir}`);
+  if (refresh !== ir) falha(f, `o refresh (${refresh}) e a ligação (${ir}) não dizem o mesmo`);
+  const alvo = ir && ficheiroDe(ir);
+  if (!alvo || stubs.includes(alvo)) falha(f, `o destino ${ir} não é uma página do site`);
+  if (!h.includes('location.replace(') || !h.includes('name="robots" content="noindex')) falha(f, 'sem o location.replace ou o noindex');
+}
 if (process.env.FINAL && porConfirmar) falha(site, `${porConfirmar} «por confirmar» ainda no site`);
 
 if (erros.length) { console.error(`${erros.length} problema(s):\n` + erros.join('\n')); process.exit(1); }
-console.log(`ok: ${paginas.length} páginas — ligações, âncoras, imagens, partilhas, noindex, contactos, rodapé e textos legais conferidos (${porConfirmar} «por confirmar» à vista na pré-visualização)`);
+console.log(`ok: ${paginas.length} páginas e ${stubs.length} reencaminhamentos — ligações, âncoras, imagens, partilhas, noindex, contactos, rodapé e textos legais conferidos (${porConfirmar} «por confirmar» à vista na pré-visualização)`);

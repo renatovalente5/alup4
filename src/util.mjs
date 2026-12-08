@@ -63,8 +63,9 @@ export function video(nome, { classe = '', rotulo = '', prioridade = false } = {
 export const servico = (id) => SERVICOS.find((s) => s.id === id);
 export const obra = (id) => OBRAS.find((o) => o.id === id);
 export const nomesServicos = (o) => o.servicos.map((id) => servico(id).curto);
-/** «Tomar · set 2025» (ou só a data, quando a publicação não diz onde foi). */
-export const ondeQuando = (o) => [o.local, quando(o.data)].filter(Boolean).join(' · ');
+/** «Tomar · set 2025»; sem sítio nem data (as obras das fotografias do WhatsApp), o serviço: «Portões». */
+export const ondeQuando = (o) => [o.local, o.data && quando(o.data)].filter(Boolean).join(' · ') || nomesServicos(o)[0];
+export const telUrl = () => `tel:+351${MARCA.telefone.replace(/\s+/g, '')}`;
 export const altObra = (o, nomeFoto, i = 0) => {
   const antes = o.antes === nomeFoto;
   return `${o.titulo}${o.local ? `, ${o.local}` : ''}${antes ? ' (antes)' : i ? ` (fotografia ${i + 1})` : ''}`;
@@ -74,6 +75,7 @@ export const altObra = (o, nomeFoto, i = 0) => {
 const T = 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
 const ICONES = {
   email: `<rect x="3.5" y="5.5" width="17" height="13" rx="2.5" ${T}/><path d="M4.5 7.5l7.5 5.5 7.5-5.5" ${T}/>`,
+  telefone: `<path d="M6.6 3.8l2.3-.4 1.4 4-1.8 1.3a11 11 0 0 0 6.8 6.8l1.3-1.8 4 1.4-.4 2.3c-.2 1.1-1.2 1.9-2.3 1.8C10.3 18.7 5.3 13.7 4.8 6.1c-.1-1.1.7-2.1 1.8-2.3z" ${T}/>`,
   instagram: `<rect x="3.5" y="3.5" width="17" height="17" rx="5" ${T}/><circle cx="12" cy="12" r="4" ${T}/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/>`,
   facebook: `<path d="M13.5 20.5v-7h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5v7" ${T}/>`,
   tiktok: `<path d="M14 3.5v11.2a3.8 3.8 0 1 1-3.8-3.8M14 3.5c.4 2.6 2.2 4.4 5 4.6" ${T}/>`,

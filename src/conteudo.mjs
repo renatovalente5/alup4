@@ -1,9 +1,9 @@
 // O conteúdo que as três propostas partilham (cada uma arruma-o à sua maneira): os textos da marca, o pedido de
 // orçamento por email, a galeria de cada trabalho e as páginas legais. Tudo vem do Instagram e do Facebook da Alup4 e
 // do registo da empresa (fontes em content/*.json). A identificação NÃO vai no rodapé: Contactos, Termos e Privacidade.
-import { ralHtml, destinatariosHtml, DIREITOS, CNPD_URL, LIVRO_URL } from '../legal-comum/index.mjs';
+import { ralHtml, destinatariosHtml, DIREITOS, CNPD_URL, LIVRO_URL, notaChamada } from '../legal-comum/index.mjs';
 import {
-  MARCA, SERVICOS, OBRAS, esc, url, emailUrl, instagramUrl, mensagemInstagramUrl, facebookUrl, mapaUrl, FORA,
+  MARCA, SERVICOS, OBRAS, esc, url, emailUrl, instagramUrl, mensagemInstagramUrl, facebookUrl, mapaUrl, FORA, telUrl,
   icone, foto, video, servico, ondeQuando, altObra, nomesServicos, quandoLongo,
 } from './util.mjs';
 
@@ -19,10 +19,12 @@ export const FACTOS = [
 
 export const SOBRE = {
   titulo: 'Sobre nós',
-  frase: 'Uma empresa de caixilharia de alumínio e PVC, com oficina em Figueiros, no Cadaval.',
+  frase: 'Caixilharia de alumínio e PVC, com oficina em Figueiros, no Cadaval.',
+  // o texto do Paulo (Direct, 8 dez 2026: «gostava de colocar la isto»), tal como ele o escreveu
   texto: [
-    `A Alup4 é a marca da ${e.nome.replace(/\.$/, '')}. Fazemos janelas, portas, portões, portas seccionadas, gradeamentos e pérgolas, e também escadotes de alumínio para a apanha da fruta.`,
-    'Cortamos, soldamos e montamos na nossa oficina, e somos nós que fazemos a montagem em obra. Com qualidade, profissionalismo e atenção ao detalhe em cada acabamento.',
+    'Com 28 anos de experiência no setor da caixilharia em alumínio, construímos a nossa reputação com base na qualidade do nosso trabalho, no rigor técnico e no compromisso com cada cliente.',
+    'Trabalhamos com dedicação e atenção ao detalhe em cada projeto, garantindo soluções duráveis, eficientes e com acabamentos de excelência.',
+    'A confiança dos nossos clientes é o reflexo da consistência e profissionalismo que nos definem há quase três décadas.',
   ],
   factos: [
     { t: 'Oficina própria', d: 'em Figueiros, no Cadaval' },
@@ -38,7 +40,11 @@ export const CONTACTOS = {
 };
 
 /** Os canais de contacto (a Alup4 não tem telefone público: email, Instagram e Facebook). */
+/** A nota que a lei pede junto do número (DL 59/2021): «(Chamada para a rede móvel nacional)», mais pequena. */
+export const NOTA_CHAMADA = `<span class="chamada">(${notaChamada(MARCA.telefone)})</span>`;
+
 export const CANAIS = () => [
+  { id: 'telefone', icone: 'telefone', t: 'Telefone', d: MARCA.telefone, nota: NOTA_CHAMADA, href: telUrl() },
   { id: 'email', icone: 'email', t: 'Email', d: MARCA.email, href: emailUrl() },
   { id: 'instagram', icone: 'instagram', t: 'Instagram', d: 'Enviar uma mensagem a @' + MARCA.instagram, href: mensagemInstagramUrl(), externo: true },
   { id: 'facebook', icone: 'facebook', t: 'Facebook', d: 'Alup4', href: facebookUrl(), externo: true },
@@ -46,7 +52,7 @@ export const CANAIS = () => [
 
 export const canalHtml = (c, classe) => `<a class="${classe}" href="${esc(c.href)}"${c.externo ? FORA : ''}>
   <span class="${classe}__icone">${icone(c.icone)}</span>
-  <span class="${classe}__texto"><strong>${esc(c.t)}</strong><span>${esc(c.d)}</span></span>
+  <span class="${classe}__texto"><strong>${esc(c.t)}</strong><span>${esc(c.d)}${c.nota ? ' ' + c.nota : ''}</span></span>
   ${icone(c.externo ? 'setaCanto' : 'seta', `icone ${classe}__seta`)}
 </a>`;
 
@@ -64,6 +70,7 @@ export const identificacao = () => `<ul class="identificacao">
   <li><span>Empresa</span> ${esc(e.nome)} (sociedade por quotas)</li>
   <li><span>NIPC</span> ${esc(e.nif)}, também o número de matrícula no registo comercial</li>
   <li><span>Sede</span> ${esc(e.morada)}</li>
+  <li><span>Telefone</span> <a href="${telUrl()}">${esc(MARCA.telefone)}</a> ${NOTA_CHAMADA}</li>
   <li><span>Email</span> <a href="mailto:${esc(MARCA.email)}">${esc(MARCA.email)}</a></li>
 </ul>`;
 
@@ -102,7 +109,7 @@ export function templatesObras({ classe = 'galeria' } = {}) {
   <div class="${classe}" data-galeria>
     <div class="${classe}__fotos">${vid}${fotos}</div>
     <div class="${classe}__texto">
-      <p class="${classe}__onde">${esc(ondeQuando(ob))}</p>
+      ${ob.local || ob.data ? `<p class="${classe}__onde">${esc(ondeQuando(ob))}</p>` : ''}
       <h2 class="${classe}__titulo" id="obra-${ob.id}-titulo">${esc(ob.titulo)}</h2>
       <p>${esc(ob.texto)}</p>
       <ul class="${classe}__servicos">${servs}</ul>
@@ -143,7 +150,7 @@ export const PRIVACIDADE = {
 ${identificacao()}
 <h2>Que dados e para quê</h2>
 <ul>
-  <li><strong>Pedidos de orçamento e mensagens:</strong> o nome, o contacto, o local da obra, as medidas, as fotografias e o que nos escreve por email, no Instagram ou no Facebook, para responder e fazer o orçamento (diligências pré-contratuais). Guardamos estas mensagens até 12 meses depois da última troca.</li>
+  <li><strong>Pedidos de orçamento e mensagens:</strong> o nome, o contacto, o local da obra, as medidas, as fotografias e o que nos diz ao telefone ou nos escreve por email, no Instagram ou no Facebook, para responder e fazer o orçamento (diligências pré-contratuais). Guardamos estas mensagens até 12 meses depois da última troca.</li>
   <li><strong>Trabalhos:</strong> o nome, a morada da obra, o contacto e o NIF, para fazer o trabalho e passar as faturas (execução do contrato e obrigações fiscais). As faturas guardam-se 10 anos, como a lei fiscal obriga.</li>
   <li><strong>Este site</strong> não usa cookies nem estatísticas. O formulário do orçamento não guarda nada: só escreve o email e abre-o no seu programa de email, onde decide se o envia.</li>
 </ul>
@@ -151,7 +158,7 @@ ${identificacao()}
 ${destinatariosHtml({ alojamento: 'github-pages', email: 'microsoft', instagram: true, facebookPage: true }, { formato: 'lista' })}
 <h2>Os seus direitos</h2>
 <div class="direitos">
-<p>Pode exercer os seus direitos por email (<a href="mailto:${esc(MARCA.email)}">${esc(MARCA.email)}</a>). Respondemos no prazo de um mês (RGPD, art. 12.º, n.º 3).</p>
+<p>Pode exercer os seus direitos por email (<a href="mailto:${esc(MARCA.email)}">${esc(MARCA.email)}</a>) ou pelo telefone <a href="${telUrl()}">${esc(MARCA.telefone)}</a> ${NOTA_CHAMADA}. Respondemos no prazo de um mês (RGPD, art. 12.º, n.º 3).</p>
 <ul>${DIREITOS.map((d) => `<li><strong>${esc(d.nome)}</strong>: ${esc(d.descricao)}</li>`).join('')}</ul>
 <p>Se achar que o tratamento não cumpre a lei, pode reclamar à Comissão Nacional de Proteção de Dados: <a href="${CNPD_URL}"${FORA}>cnpd.pt</a>.</p>
 </div>`,

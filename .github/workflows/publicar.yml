@@ -1,9 +1,13 @@
-# A PRÉ-VISUALIZAÇÃO do site da Alup4 no GitHub Pages: https://renatovalente5.github.io/alup4/
+# O site da Alup4 no GitHub Pages, a cada envio para a main (e à mão: «Run workflow»).
+# Desenho C «Medida», na raiz e sozinho (o Paulo escolheu-o a 6 dez 2026); sempre com noindex e o robots.txt fechado
+# enquanto for pré-visualização. As imagens e os vídeos já vão feitos no repositório (scripts/imagens.py corre-se à mão
+# quando mudar media/).
 #
-# Cada envio para a main constrói as propostas de desenho (A «Perfil» na raiz; B «Oficina» e C «Medida» em
-# /propostas/b/ e /propostas/c/ quando existirem), sempre com noindex.
-# As imagens e os vídeos já vão feitos no repositório (scripts/imagens.py corre-se à mão quando mudar media/).
-name: Pré-visualização
+# O ENDEREÇO: o domínio da marca (https://alup4.pt, com o DNS na Cloudflare e os registos do GitHub Pages em «DNS
+# only»), escolhido na variável do repositório SITE_URL (Settings → Secrets and variables → Actions → Variables). Sem
+# ela, o que o GitHub Pages dá ao repositório (https://renatovalente5.github.io/alup4/). O scripts/endereco.mjs explica
+# as regras.
+name: Publicar
 
 on:
   push:
@@ -13,7 +17,7 @@ on:
 permissions: {}
 
 concurrency:
-  group: pre-visualizacao
+  group: publicar
   cancel-in-progress: true
 
 jobs:
@@ -28,17 +32,40 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
-      - name: Construir as propostas
-        run: sh scripts/construir.sh /alup4 https://renatovalente5.github.io
-      - name: Testar
-        run: node scripts/testar.mjs _site /alup4
-      - name: Conferir o que sai
+      - name: Construir o site
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          SITE_BASE: ${{ vars.SITE_BASE }}
         run: |
           set -euo pipefail
-          for f in _site/index.html _site/404.html; do
+          SITE="$(node scripts/endereco.mjs site)"
+          BASE="$(node scripts/endereco.mjs base)"
+          echo "o site: ${SITE}${BASE}/"
+          sh scripts/construir.sh "$BASE" "$SITE"
+      - name: Testar
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          SITE_BASE: ${{ vars.SITE_BASE }}
+        run: node scripts/testar.mjs _site "$(node scripts/endereco.mjs base)"
+      - name: Conferir o que sai
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          SITE_BASE: ${{ vars.SITE_BASE }}
+        run: |
+          set -euo pipefail
+          SITE="$(node scripts/endereco.mjs site)"
+          BASE="$(node scripts/endereco.mjs base)"
+          for f in _site/index.html _site/404.html _site/servicos/index.html _site/trabalhos/index.html \
+                   _site/sobre/index.html _site/contactos/index.html _site/termos/index.html _site/privacidade/index.html; do
             test -f "$f" || { echo "FALTA $f"; exit 1; }
           done
           grep -q 'name="robots" content="noindex' _site/index.html || { echo "a pré-visualização tem de ser noindex"; exit 1; }
+          grep -q 'Disallow: /' _site/robots.txt || { echo "o robots.txt tem de fechar tudo"; exit 1; }
+          grep -qF "<meta property=\"og:url\" content=\"${SITE}${BASE}/\"" _site/index.html || { echo "o endereço do site tem de ser ${SITE}${BASE}/"; exit 1; }
+          case "$SITE" in
+            *.github.io) ;;
+            *) if grep -rlIF 'github.io' _site; then echo "sobrou o endereço do github.io"; exit 1; fi ;;
+          esac
           echo "ok: $(find _site -type f | wc -l | tr -d ' ') ficheiros"
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3

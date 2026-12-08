@@ -1,5 +1,83 @@
 [
   {
+    "id": "seccionados-madeira",
+    "titulo": "Portões seccionados a imitar madeira",
+    "servicos": [
+      "seccionadas"
+    ],
+    "texto": "Portões seccionados com acabamento a imitar madeira, numa moradia nova, montados pela nossa equipa.",
+    "fotos": [
+      "seccionado-madeira-1",
+      "seccionado-madeira-2",
+      "seccionado-madeira-3",
+      "seccionado-madeira-carrinha"
+    ],
+    "_fonte": "fotografias do WhatsApp do Paulo, 8 dez 2026"
+  },
+  {
+    "id": "moradia-piscina",
+    "titulo": "Janelas de correr numa moradia com piscina",
+    "servicos": [
+      "janelas"
+    ],
+    "texto": "Janelas e portas de correr de grandes dimensões, do chão ao teto, numa moradia com piscina.",
+    "fotos": [
+      "piscina-1",
+      "piscina-2",
+      "piscina-3",
+      "piscina-4"
+    ],
+    "_fonte": "fotografias do WhatsApp do Paulo, 8 dez 2026"
+  },
+  {
+    "id": "portoes-laminas",
+    "titulo": "Portões e vedação de lâminas",
+    "servicos": [
+      "portoes",
+      "gradeamentos"
+    ],
+    "texto": "Portões e vedação de lâminas horizontais em alumínio antracite, à volta de uma moradia nova.",
+    "fotos": [
+      "laminas-1",
+      "laminas-2",
+      "laminas-3"
+    ],
+    "_fonte": "fotografias do WhatsApp do Paulo, 8 dez 2026"
+  },
+  {
+    "id": "casa-verde",
+    "titulo": "Portões e gradeamentos verdes",
+    "servicos": [
+      "portoes",
+      "gradeamentos"
+    ],
+    "texto": "Portões e gradeamento em alumínio verde, a condizer com a casa.",
+    "fotos": [
+      "verde-1",
+      "verde-2",
+      "verde-3",
+      "verde-4"
+    ],
+    "_fonte": "fotografias do WhatsApp do Paulo, 8 dez 2026"
+  },
+  {
+    "id": "guardas-vidro",
+    "titulo": "Guardas em vidro",
+    "servicos": [
+      "gradeamentos"
+    ],
+    "texto": "Guardas de escada e de mezanino em vidro, com perfis pretos.",
+    "fotos": [
+      "vidro-1",
+      "vidro-2",
+      "vidro-3",
+      "vidro-4",
+      "vidro-5",
+      "gradeamento-interior"
+    ],
+    "_fonte": "fotografias do WhatsApp do Paulo, 8 dez 2026; e o destaque «Gradeamentos»"
+  },
+  {
     "id": "corte-termico",
     "titulo": "Caixilharia com corte térmico",
     "data": "2026-10",
@@ -17,6 +95,73 @@
       "corte-termico-4"
     ],
     "_fonte": "publicação DebXjFSiGLU (13 out 2026)"
+  },
+  {
+    "id": "pergolas",
+    "titulo": "Pérgolas a imitar madeira",
+    "servicos": [
+      "gradeamentos"
+    ],
+    "texto": "Pérgolas em alumínio a imitar madeira: uma com cobertura de vidro, junto à casa, e outra por cima do pátio.",
+    "fotos": [
+      "pergola-vidro-1",
+      "pergola-vidro-2",
+      "pergola-patio",
+      "pergola"
+    ],
+    "_fonte": "fotografias do WhatsApp do Paulo, 8 dez 2026; e o destaque «Gradeamentos»"
+  },
+  {
+    "id": "portas",
+    "titulo": "Portas de entrada",
+    "local": "",
+    "servicos": [
+      "portas"
+    ],
+    "texto": "Portas de entrada em alumínio, feitas na nossa oficina: a imitar madeira, com vidro, com frisos ou com puxador vertical em inox.",
+    "fotos": [
+      "porta-madeira",
+      "porta-arco",
+      "porta-antracite",
+      "porta-laranja",
+      "porta-arco-branca",
+      "porta-dupla",
+      "porta-azul"
+    ],
+    "_fonte": "destaque «Portas» (set 2025 a out 2026) e fotografias do WhatsApp do Paulo, 8 dez 2026"
+  },
+  {
+    "id": "gradeamentos-caldas",
+    "titulo": "Gradeamentos e pérgola",
+    "data": "2025-10",
+    "local": "Caldas da Rainha",
+    "servicos": [
+      "gradeamentos"
+    ],
+    "texto": "Gradeamentos de lâminas horizontais por cima do muro, à volta do jardim e da piscina, e a pérgola do terraço, fabricados e montados por nós.",
+    "fotos": [
+      "caldas-2",
+      "caldas-1",
+      "caldas-3",
+      "caldas-4"
+    ],
+    "_fonte": "publicação DPQ9WCeiCKk (1 out 2025), «Caldas da Rainha»"
+  },
+  {
+    "id": "janelas-correr",
+    "titulo": "Janelas de correr",
+    "servicos": [
+      "janelas"
+    ],
+    "texto": "Janelas e portas de correr em alumínio, em branco e em preto, em casas novas e renovadas.",
+    "fotos": [
+      "correr-1",
+      "correr-2",
+      "correr-3",
+      "correr-4",
+      "correr-5"
+    ],
+    "_fonte": "fotografias do WhatsApp do Paulo, 8 dez 2026"
   },
   {
     "id": "seccionado-tomar",
@@ -57,21 +202,48 @@
     "_fonte": "publicação DPUFN-oiI78 (2 out 2025), «Vale Covo (Bombarral)»"
   },
   {
-    "id": "gradeamentos-caldas",
-    "titulo": "Gradeamentos e pérgola",
-    "data": "2025-10",
-    "local": "Caldas da Rainha",
+    "id": "guardas-brancas",
+    "titulo": "Guardas brancas",
     "servicos": [
       "gradeamentos"
     ],
-    "texto": "Gradeamentos de lâminas horizontais por cima do muro, à volta do jardim e da piscina, e a pérgola do terraço, fabricados e montados por nós.",
+    "texto": "Guardas de escada e de varanda em alumínio branco.",
     "fotos": [
-      "caldas-2",
-      "caldas-1",
-      "caldas-3",
-      "caldas-4"
+      "brancas-1",
+      "brancas-2",
+      "brancas-3",
+      "brancas-4"
     ],
-    "_fonte": "publicação DPQ9WCeiCKk (1 out 2025), «Caldas da Rainha»"
+    "_fonte": "fotografias do WhatsApp do Paulo, 8 dez 2026"
+  },
+  {
+    "id": "janelas-brancas",
+    "titulo": "Janelas brancas",
+    "servicos": [
+      "janelas"
+    ],
+    "texto": "Janelas brancas de abrir, com e sem estore.",
+    "fotos": [
+      "janela-branca-1",
+      "janela-branca-2",
+      "janela-grelha"
+    ],
+    "_fonte": "fotografias do WhatsApp do Paulo, 8 dez 2026"
+  },
+  {
+    "id": "portoes-antracite",
+    "titulo": "Portões antracite numa moradia nova",
+    "servicos": [
+      "portoes",
+      "seccionadas"
+    ],
+    "texto": "Portão de entrada, portão de correr e portão seccionado em antracite, numa moradia nova.",
+    "fotos": [
+      "antracite-1",
+      "antracite-3",
+      "antracite-2"
+    ],
+    "_fonte": "fotografias do WhatsApp do Paulo, 8 dez 2026"
   },
   {
     "id": "garagem",
@@ -123,60 +295,5 @@
     ],
     "video": "escadote",
     "_fonte": "reel DbVbg_DoXCi (28 jul 2026)"
-  },
-  {
-    "id": "portas",
-    "titulo": "Portas de entrada",
-    "data": "2026-10",
-    "local": "",
-    "servicos": [
-      "portas"
-    ],
-    "texto": "Portas de alumínio feitas na nossa oficina: lisas, com frisos, com vidro ou com puxador vertical em inox, em antracite, branco ou laranja.",
-    "fotos": [
-      "porta-antracite",
-      "porta-laranja",
-      "porta-vidro",
-      "porta-linhas",
-      "porta-branca",
-      "porta-vidro-fosco"
-    ],
-    "_fonte": "destaque «Portas» (set 2025 a out 2026)"
-  },
-  {
-    "id": "escadas",
-    "titulo": "Guardas de escada",
-    "data": "2026-09",
-    "local": "",
-    "servicos": [
-      "gradeamentos"
-    ],
-    "texto": "Guardas de escada em alumínio, por dentro e por fora de casa, e gradeamentos fabricados na nossa oficina.",
-    "fotos": [
-      "gradeamento-interior",
-      "gradeamento-escada",
-      "gradeamento-oficina",
-      "pergola"
-    ],
-    "video": "gradeamento",
-    "_fonte": "destaque «Gradeamentos» (jun a set 2026)"
-  },
-  {
-    "id": "janelas",
-    "titulo": "Janelas de alumínio e PVC",
-    "data": "2026-01",
-    "local": "",
-    "servicos": [
-      "janelas"
-    ],
-    "texto": "Janelas oscilobatentes e de correr, em PVC branco, em antracite e a imitar madeira, prontas na oficina antes de seguirem para a obra.",
-    "fotos": [
-      "janelas-casa-nova",
-      "janela-madeira",
-      "janela-pvc",
-      "janela-antracite",
-      "janela-obra"
-    ],
-    "_fonte": "destaques «Janelas» (set 2025 a jan 2026) e «✅»"
   }
 ]

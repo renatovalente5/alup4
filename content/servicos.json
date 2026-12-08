@@ -5,12 +5,11 @@
     "curto": "Janelas",
     "frase": "Caixilharia de alumínio, com ou sem corte térmico, e de PVC, feita à medida de cada vão.",
     "texto": "Com corte térmico, a janela isola melhor do frio, do calor e do barulho, e a casa fica mais confortável e gasta menos energia. Fazemos janelas e portas de varanda de abrir, oscilobatentes e de correr, em branco, antracite, castanho ou a imitar madeira, e também fechamos varandas e outros espaços.",
-    "foto": "corte-termico-5",
-    "alt": "Janelas de alumínio castanhas com corte térmico, vistas de dentro de uma sala acabada de pintar",
+    "foto": "piscina-1",
+    "alt": "Janelas e portas de correr de grandes dimensões, do chão ao teto, numa moradia com piscina",
     "fotos": [
-      "tomar-janela",
-      "janela-madeira",
-      "janela-pvc",
+      "correr-1",
+      "janela-branca-1",
       "corte-termico-1"
     ],
     "_fonte": "publicação DebXjFSiGLU (13 out 2026): «caixilharia de alumínio com sistema de corte térmico, garantindo um excelente isolamento térmico e acústico, maior conforto e eficiência»; bio: «Caixilharia de Alumínio & PVC»; destaque «Janelas» (oscilobatente de PVC branco, imitação de madeira, antracite); destaque «✅»: «Deseja fechar algum espaço?»"
@@ -21,13 +20,12 @@
     "curto": "Portões",
     "frase": "Portões de rua e de abrir em alumínio, feitos na nossa oficina e lacados antes de seguirem para a obra.",
     "texto": "Cada portão é desenhado para o muro e para a casa: chapa lisa de 3 mm, lâminas horizontais ou réguas a imitar madeira, com porta de entrada ao lado ou portão de carro de duas folhas.",
-    "foto": "portao-abrir",
+    "foto": "bombarral-2",
     "alt": "Portão de alumínio com lâminas horizontais, acabado de soldar na oficina da Alup4",
     "fotos": [
-      "bombarral-2",
-      "portao-madeira",
-      "portao-antracite",
-      "portoes-brancos"
+      "laminas-1",
+      "verde-1",
+      "portao-abrir"
     ],
     "_fonte": "publicações DPUFN-oiI78 («Portões de rua em alumínio com chapa de 3 milímetros») e DbFj2aBouX1 («Portões de abrir»); destaque «Portões» («Prontos para ir lacar», réguas a imitar madeira, antracite, branco)"
   },
@@ -40,9 +38,9 @@
     "foto": "tomar-seccionada",
     "alt": "Portão seccionado verde-escuro numa garagem em Tomar",
     "fotos": [
-      "tomar-garagem",
-      "garagem-depois",
-      "casa-moderna"
+      "seccionado-madeira-1",
+      "antracite-2",
+      "garagem-depois"
     ],
     "_fonte": "publicação DO_elU0iITi («Instalação de Portão Seccionado»; motor no teto da garagem na 4.ª fotografia); bio: «Portas Seccionadas»; destaque «Portões»: «Antes...» / «depois..» (porta de madeira trocada por seccionada)"
   },
@@ -52,13 +50,12 @@
     "curto": "Portas",
     "frase": "Portas de alumínio lisas, com vidro ou com puxador vertical, de entrada e de interior.",
     "texto": "Portas de entrada e portas interiores em alumínio, feitas à medida, em branco, antracite ou noutra cor: lisas, com frisos, com vidro fosco ou com puxador vertical em inox.",
-    "foto": "porta-antracite",
-    "alt": "Porta de entrada de alumínio antracite com puxador vertical em inox",
+    "foto": "porta-arco",
+    "alt": "Porta de entrada de alumínio antracite com vidro e puxador curvo",
     "fotos": [
-      "tomar-porta",
-      "porta-laranja",
-      "porta-vidro",
-      "porta-linhas"
+      "porta-madeira",
+      "porta-antracite",
+      "porta-laranja"
     ],
     "_fonte": "publicação DO_elU0iITi («portas e janelas interiores em alumínio»); destaque «Portas» (branca almofadada, antracite com puxador vertical, laranja, com vidro, com frisos)"
   },
@@ -71,10 +68,9 @@
     "foto": "caldas-3",
     "alt": "Gradeamento de lâminas horizontais antracite por cima de um muro branco, nas Caldas da Rainha",
     "fotos": [
-      "gradeamento-interior",
-      "gradeamento-escada",
-      "pergola",
-      "caldas-2"
+      "vidro-1",
+      "brancas-1",
+      "pergola-vidro-1"
     ],
     "_fonte": "publicação DPQ9WCeiCKk («Mais um fabrico e montagem de Gradeamentos e pérgolas», Caldas da Rainha); destaque «Gradeamentos»"
   },

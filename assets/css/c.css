@@ -146,7 +146,6 @@ ul.obras-fila { display: grid; grid-auto-flow: column; grid-auto-columns: calc((
 .obra__texto { display: flex; flex-direction: column; gap: 3px; padding: 12px 10px 8px; }
 .obra__texto strong { font-size: 17px; font-weight: 600; letter-spacing: -.012em; line-height: 1.25; }
 .obra__texto span { color: var(--cinza); font-size: 14.5px; line-height: 1.35; }
-.obra__data { white-space: nowrap; }
 @media (min-width: 1000px) and (max-width: 1199px) { ul.obras-fila { grid-auto-columns: calc((100% - 2 * 20px) / 3); } }
 @media (max-width: 999px) {
   ul.obras-fila { grid-auto-columns: 42%; gap: 16px; margin-inline: calc(-1 * var(--margem)); padding-inline: var(--margem); scroll-padding-inline: var(--margem); }
@@ -278,19 +277,21 @@ ul.obras-fila { display: grid; grid-auto-flow: column; grid-auto-columns: calc((
 }
 
 /* contactos: os três canais em mosaicos, o pedido num cartão ao centro */
-.canais { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 760px; }
+.canais { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 760px; }
 .canal { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 22px; border-radius: 28px; background: #fff; box-shadow: var(--sombra); color: var(--tinta); text-decoration: none; transition: box-shadow .25s, transform .25s; }
 .canal:hover { box-shadow: var(--sombra-alta); transform: translateY(-2px); }
 .canal__icone { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: var(--azul-claro); color: var(--azul); flex: none; }
 .canal__texto { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .canal__texto strong { font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
 .canal__texto span { color: var(--cinza); font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; }
+/* a nota da chamada numa linha sua, mais pequena, e a poder partir num telemóvel estreito (sem empurrar o cartão) */
+.canal__texto .chamada { display: block; font-size: 13px; white-space: normal; }
 .canal__seta { position: absolute; top: 22px; right: 22px; width: 20px; height: 20px; color: var(--cinza); }
 .pedido { max-width: 760px; margin-top: 24px; padding: clamp(22px, 4vw, 44px); border-radius: 32px; background: #fff; box-shadow: var(--sombra); }
 .contactos-fim { max-width: 760px; margin-top: 24px; }
 .identificacao-linha { margin-top: 22px; color: var(--cinza); font-size: 14px; text-align: center; text-wrap: balance; }
 @media (max-width: 799px) {
-  .canais { grid-template-columns: 1fr; gap: 10px; }
+  .canais { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .canal { flex-direction: row; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 24px; }
   .canal__seta { position: static; margin-left: auto; }
   .pedido { margin-top: 16px; border-radius: 28px; }
@@ -362,7 +363,7 @@ ul.obras-fila { display: grid; grid-auto-flow: column; grid-auto-columns: calc((
 .rodape__col h2 { margin-bottom: 6px; color: var(--tinta); font-size: 15px; font-weight: 600; letter-spacing: 0; }
 .rodape__col ul { list-style: none; margin: 0; padding: 0; }
 .rodape__col--servicos ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
-.rodape__col li { display: flex; align-items: center; min-height: 44px; color: var(--cinza); font-size: 15px; }
+.rodape__col li { display: flex; flex-wrap: wrap; align-items: center; column-gap: 6px; min-height: 44px; color: var(--cinza); font-size: 15px; }
 .rodape__col a { display: inline-flex; align-items: center; min-height: 44px; color: var(--cinza); text-decoration: none; overflow-wrap: anywhere; transition: color .2s; }
 .rodape__col a:hover { color: var(--azul); }
 .rodape__fim { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; padding: 10px 0 calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--linha); color: var(--cinza); font-size: 14px; }
@@ -381,7 +382,8 @@ ul.obras-fila { display: grid; grid-auto-flow: column; grid-auto-columns: calc((
   .rodape__colunas { grid-template-columns: 1fr; gap: 18px; }
   .rodape__col ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
   .rodape__col:last-child ul { grid-template-columns: 1fr; }
-  .rodape__fim { flex-direction: column; align-items: flex-start; padding-top: 8px; }
-  .rodape__fim nav { column-gap: 20px; }
-  .rodape__fim p { padding-top: 10px; }
+  /* o «©» à esquerda e as legais à direita, também no telemóvel (regra do Renato, 28 nov 2026) */
+  .rodape__fim { flex-wrap: nowrap; align-items: flex-start; gap: 0 16px; padding-top: 4px; }
+  .rodape__fim p { flex: none; padding-top: 12px; }
+  .rodape__fim nav { justify-content: flex-end; text-align: right; column-gap: 16px; }
 }
