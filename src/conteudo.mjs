@@ -78,7 +78,10 @@ export const identificacao = () => `<ul class="identificacao">
 export function formOrcamento({ classe = 'orcamento', titulo = 'O que precisa?' } = {}) {
   const chips = SERVICOS.map((s) => `<label class="${classe}__chip"><input type="checkbox" name="servico" value="${esc(s.id)}" data-nome="${esc(s.curto)}"><span>${esc(s.curto)}</span></label>`).join('')
     + `<label class="${classe}__chip"><input type="checkbox" name="servico" value="redes-mosquiteiras" data-nome="Redes mosquiteiras"><span>Redes mosquiteiras</span></label>`;
-  return `<form class="${classe}" data-orcamento data-email="${esc(MARCA.email)}" action="${esc(emailUrl())}" method="post" enctype="text/plain" novalidate>
+  // Sem action: um formulário que vai para mailto: numa página https conta como «mixed content» (o Chrome desliga-lhe o
+  // preenchimento automático e o Lighthouse marca-o). O site.js escreve o email e abre-o; method="dialog" fora de um
+  // <dialog> não envia nada, por isso sem JavaScript os dados não saem do telemóvel (o email e o telefone estão logo acima).
+  return `<form class="${classe}" data-orcamento data-email="${esc(MARCA.email)}" method="dialog" novalidate>
   <fieldset class="${classe}__grupo">
     <legend class="${classe}__rotulo">${esc(titulo)}</legend>
     <div class="${classe}__chips">${chips}</div>
