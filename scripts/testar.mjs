@@ -1,7 +1,11 @@
 // Confere o site construído (_site/: a proposta C, sozinha na raiz): ligações, âncoras e ficheiros que existem, título,
-// descrição e partilha em cada página, noindex na pré-visualização, o email certo em todas as ligações mailto, o
-// telefone sempre com a nota da chamada, o rodapé sem os dados da empresa, o Livro de Reclamações em todas as páginas,
-// nada de «undefined» e nenhuma das frases que a lei proíbe (legal-comum). Corre depois de construir:  node scripts/testar.mjs [_site] [/base]
+// descrição e partilha em cada página, o email certo em todas as ligações mailto, o telefone sempre com a nota da
+// chamada, o rodapé sem os dados da empresa, o Livro de Reclamações em todas as páginas, nada de «undefined» e nenhuma
+// das frases que a lei proíbe (legal-comum). E o que o Google vê: títulos e descrições únicos e curtos, os dados
+// estruturados legíveis; na pré-visualização noindex em tudo e o robots.txt fechado; no site final (FINAL=sim) o
+// canonical nas páginas que se indexam, noindex só nas legais e na 404, o robots.txt com o mapa do site, o mapa com
+// as páginas certas e as verificações do Bing e do IndexNow.
+// Corre depois de construir:  [FINAL=sim] node scripts/testar.mjs [_site] [/base] [https://origem]
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,9 +15,19 @@ import { REENCAMINHAR } from '../src/reencaminhar.mjs';
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const site = join(raiz, process.argv[2] || '_site');
 const base = (process.argv[3] || '').replace(/\/$/, '');
+const origem = (process.argv[4] || '').replace(/\/$/, '');
+const final = process.env.FINAL === 'sim';
 const marca = JSON.parse(readFileSync(join(raiz, 'content/marca.json'), 'utf8'));
 const erros = [];
 const falha = (f, m) => erros.push(`${f.replace(site, '') || '/'}: ${m}`);
+if (final && (!/^https:\/\/[a-z0-9.-]+$/.test(origem) || base)) falha(site, `o site final precisa da origem (https://…) e de viver na raiz: «${origem}» «${base}»`);
+// as páginas que ficam fora do Google (noindex e fora do mapa do site); as outras indexam-se no site final
+const FORA_DO_GOOGLE = new Set(['/termos/', '/privacidade/', '/404.html']);
+const moradaDe = (f) => '/' + f.slice(site.length + 1).replace(/index\.html$/, '');
+const desfazer = (t) => t.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+const titulos = new Map();
+const descricoes = new Map();
+const canonicos = new Set();
 
 // as páginas e os reencaminhamentos das moradas antigas (reconhecidos pela marca que levam, nunca pelo que lhes falta)
 const STUB = '<meta name="generator" content="redirect-stub">';
@@ -48,9 +62,34 @@ let porConfirmar = 0;
 for (const f of paginas) {
   const h = readFileSync(f, 'utf8');
   if (!h.startsWith('<!doctype html>') || !h.includes('<html lang="pt-PT"')) falha(f, 'sem doctype ou lang pt-PT');
-  if (!/<title>[^<]{5,}<\/title>/.test(h)) falha(f, 'sem <title>');
-  if (!/<meta name="description" content="[^"]{20,}">/.test(h)) falha(f, 'sem descrição');
-  if (!h.includes('name="robots" content="noindex')) falha(f, 'a pré-visualização tem de ser noindex');
+  const titulo = desfazer((h.match(/<title>([^<]*)<\/title>/) || [, ''])[1]);
+  const descricao = desfazer((h.match(/<meta name="description" content="([^"]*)">/) || [, ''])[1]);
+  if (titulo.length < 5) falha(f, 'sem <title>');
+  else if ([...titulo].length > 60) falha(f, `título com ${[...titulo].length} letras (o Google corta perto das 60): ${titulo}`);
+  if (descricao.length < 20) falha(f, 'sem descrição');
+  else if ([...descricao].length > 160) falha(f, `descrição com ${[...descricao].length} letras (o Google corta perto das 160)`);
+  if (titulos.has(titulo)) falha(f, `o mesmo título de ${titulos.get(titulo)}`); else titulos.set(titulo, moradaDe(f));
+  if (descricoes.has(descricao)) falha(f, `a mesma descrição de ${descricoes.get(descricao)}`); else descricoes.set(descricao, moradaDe(f));
+  // indexar ou não
+  const robots = (h.match(/<meta name="robots" content="([^"]+)">/) || [])[1];
+  const canonico = (h.match(/<link rel="canonical" href="([^"]+)">/) || [])[1];
+  const ogUrl = (h.match(/<meta property="og:url" content="([^"]+)">/) || [])[1];
+  if (!final) {
+    if (!robots || !robots.startsWith('noindex')) falha(f, 'a pré-visualização tem de ser noindex');
+    if (canonico) falha(f, 'a pré-visualização não leva canonical');
+  } else if (FORA_DO_GOOGLE.has(moradaDe(f))) {
+    if (robots !== 'noindex') falha(f, `fora do Google: «noindex» (sem nofollow, para o Google seguir as ligações), está «${robots}»`);
+    if (canonico) falha(f, 'uma página com noindex não leva canonical');
+  } else {
+    if (robots) falha(f, `no site final esta página indexa-se, tem «${robots}»`);
+    if (canonico !== `${origem}${moradaDe(f)}`) falha(f, `o canonical devia ser ${origem}${moradaDe(f)}, é ${canonico}`);
+    if (ogUrl !== canonico) falha(f, `o og:url (${ogUrl}) e o canonical (${canonico}) não dizem o mesmo`);
+    canonicos.add(canonico);
+  }
+  // os dados estruturados: JSON que se lê, com @context
+  for (const [, j] of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    try { if (JSON.parse(j)['@context'] !== 'https://schema.org') falha(f, 'dados estruturados sem @context'); } catch (e) { falha(f, `dados estruturados ilegíveis: ${e.message}`); }
+  }
   const semScripts = h.replace(/<script[\s\S]*?<\/script>/g, '');
   if (/undefined|NaN|\[object /.test(semScripts)) falha(f, 'texto estragado (undefined/NaN/[object])');
   // ligações, imagens, vídeos e âncoras
@@ -76,8 +115,8 @@ for (const f of paginas) {
     if (!/\swidth="\d+"/.test(img) || !/\sheight="\d+"/.test(img)) falha(f, `imagem sem medidas: ${img.slice(0, 80)}`);
   }
   // só ficheiros nossos: nada de folhas, letras ou scripts de fora
-  for (const [, u] of h.matchAll(/<(?:script|link)\b[^>]*(?:src|href)="(https?:[^"]+)"/g)) {
-    if (!u.includes('/assets/') && !/rel="canonical"/.test(u)) falha(f, `recurso de fora: ${u}`);
+  for (const [tag, u] of h.matchAll(/<(?:script|link)\b[^>]*(?:src|href)="(https?:[^"]+)"[^>]*>/g)) {
+    if (!u.includes('/assets/') && !/rel="canonical"/.test(tag)) falha(f, `recurso de fora: ${u}`);
   }
   for (const [, href] of h.matchAll(/href="(mailto:[^"]+)"/g)) {
     if (!href.startsWith(`mailto:${marca.email}`)) falha(f, `email errado: ${href.slice(0, 50)}`);
@@ -112,7 +151,6 @@ if (!existsSync(join(site, 'assets/css/c.css'))) falha(site, 'falta assets/css/c
 
 // os reencaminhamentos: exatamente as moradas da lista (nos dois sentidos), cada um para a página certa, que existe, com
 // a mesma morada no <a> (que o script lê) e no refresh, letra a letra
-const moradaDe = (f) => '/' + f.slice(site.length + 1).replace(/index\.html$/, '');
 const feitos = new Map(stubs.map((f) => [moradaDe(f), f]));
 for (const de of Object.keys(REENCAMINHAR)) if (!feitos.has(de)) falha(site, `falta o reencaminhamento de ${de}`);
 for (const [de, f] of feitos) {
@@ -126,7 +164,26 @@ for (const [de, f] of feitos) {
   if (!alvo || stubs.includes(alvo)) falha(f, `o destino ${ir} não é uma página do site`);
   if (!h.includes('location.replace(') || !h.includes('name="robots" content="noindex')) falha(f, 'sem o location.replace ou o noindex');
 }
-if (process.env.FINAL && porConfirmar) falha(site, `${porConfirmar} «por confirmar» ainda no site`);
+// o que fica na raiz para os motores de busca
+const ler = (n) => (existsSync(join(site, n)) ? readFileSync(join(site, n), 'utf8') : null);
+const marcaV = marca.verificacoes || {};
+if (!final) {
+  if (!/^User-agent: \*\nDisallow: \/\n$/.test(ler('robots.txt') || '')) falha(site, 'na pré-visualização o robots.txt fecha tudo');
+  for (const n of ['sitemap.xml', 'BingSiteAuth.xml', `${marcaV.indexnow}.txt`]) if (ler(n) !== null) falha(site, `${n} só no site final`);
+} else {
+  if (ler('robots.txt') !== `User-agent: *\nAllow: /\n\nSitemap: ${origem}/sitemap.xml\n`) falha(site, 'o robots.txt do site final deixa ler tudo e diz onde está o mapa do site');
+  const mapa = ler('sitemap.xml') || '';
+  const noMapa = [...mapa.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod><\/url>/g)];
+  const locs = new Set(noMapa.map((m) => m[1]));
+  if (!mapa.startsWith('<?xml') || noMapa.length !== (mapa.match(/<url>/g) || []).length) falha(site, 'o sitemap.xml está mal formado');
+  for (const c of canonicos) if (!locs.has(c)) falha(site, `falta ${c} no mapa do site`);
+  for (const l of locs) if (!canonicos.has(l)) falha(site, `${l} está no mapa do site sem ser uma página que se indexa`);
+  if (locs.size !== 5) falha(site, `esperava 5 páginas no mapa do site, há ${locs.size}`);
+  for (const [, , d] of noMapa) if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d([+-]\d\d:\d\d|Z)$/.test(d)) falha(site, `data do mapa do site estranha: ${d}`);
+  if (!/^[0-9A-F]{32}$/.test(marcaV.bing || '') || !(ler('BingSiteAuth.xml') || '').includes(`<user>${marcaV.bing}</user>`)) falha(site, 'falta o BingSiteAuth.xml com o código da conta');
+  if (!/^[a-f0-9]{32}$/.test(marcaV.indexnow || '') || ler(`${marcaV.indexnow}.txt`) !== marcaV.indexnow) falha(site, 'falta a chave do IndexNow');
+  if (porConfirmar) falha(site, `${porConfirmar} «por confirmar» ainda no site`);
+}
 
 if (erros.length) { console.error(`${erros.length} problema(s):\n` + erros.join('\n')); process.exit(1); }
-console.log(`ok: ${paginas.length} páginas e ${stubs.length} reencaminhamentos — ligações, âncoras, imagens, partilhas, noindex, contactos, rodapé e textos legais conferidos (${porConfirmar} «por confirmar» à vista na pré-visualização)`);
+console.log(`ok (${final ? `site final, ${canonicos.size} páginas no Google` : 'pré-visualização, noindex'}): ${paginas.length} páginas e ${stubs.length} reencaminhamentos — ligações, âncoras, imagens, partilhas, títulos e descrições, dados estruturados, robots e mapa do site, contactos, rodapé e textos legais conferidos${final ? '' : ` (${porConfirmar} «por confirmar» à vista)`}`);

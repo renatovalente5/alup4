@@ -3,6 +3,8 @@
 //
 //   node scripts/endereco.mjs site   → a origem, sem barra no fim   (ex.: https://alup4.pt)
 //   node scripts/endereco.mjs base   → o caminho onde o site vive   (ex.: /alup4; vazio na raiz)
+//   node scripts/endereco.mjs final  → «sim» no domínio próprio (o site abre-se ao Google: robots.txt, mapa do site,
+//                                      sem noindex), «nao» no endereço do GitHub Pages (pré-visualização, noindex)
 //
 // Lê as VARIÁVEIS DO REPOSITÓRIO no GitHub (Settings → Secrets and variables → Actions → Variables), que o
 // workflow passa no ambiente, e as do próprio GitHub:
@@ -46,4 +48,5 @@ if (!RE_CAMINHO.test(base)) parar(`o caminho do site («${base}») tem de ser «
 
 if (pedido === 'site') console.log(origem);
 else if (pedido === 'base') console.log(base);
-else parar('uso: node scripts/endereco.mjs site | base');
+else if (pedido === 'final') console.log(/\.github\.io$/i.test(new URL(origem).hostname) ? 'nao' : 'sim');
+else parar('uso: node scripts/endereco.mjs site | base | final');

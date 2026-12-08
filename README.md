@@ -6,7 +6,12 @@ deles e montados por eles. Telefone 918 742 693 (com a nota «Chamada para rede 
 orçamento escreve o email e abre-o.
 
 - Endereço: https://alup4.pt (variável do repositório `SITE_URL`; sem ela, https://renatovalente5.github.io/alup4/).
-  Pré-visualização: noindex e `robots.txt` fechado. O `scripts/endereco.mjs` explica as regras do endereço.
+  O `scripts/endereco.mjs` explica as regras do endereço.
+- Google: no domínio o site abre-se aos motores de busca (`--final=sim`): `robots.txt` com o mapa do site,
+  `sitemap.xml` das 5 páginas (datas do git), canonical, noindex só nas legais e na 404, os dados da empresa
+  (schema.org, iguais aos da ficha do Google Maps: `content/marca.json`), o `BingSiteAuth.xml` e a chave do IndexNow
+  (o workflow avisa o Bing das páginas mudadas depois de publicar). No endereço do GitHub Pages é uma
+  pré-visualização: noindex e `robots.txt` fechado. Títulos ≤ 60 letras e descrições ≤ 160 (o `testar.mjs` confere).
 - Desenho: a proposta C «Medida» (cinzento-azulado muito claro, cabeçalho em cápsula a flutuar, faixa de 5 imagens,
   serviços em separadores; Host Grotesk), a que o Paulo escolheu a 6 dez 2026, na raiz e sozinha. A A «Perfil» e a
   B «Oficina» ficam no código (`src/a.mjs`, `src/b.mjs`) mas já não se constroem.
@@ -23,5 +28,7 @@ orçamento escreve o email e abre-o.
 /usr/bin/python3 scripts/imagens.py   # versões web das fotografias e os cartões de partilha (só quando media/ muda)
 sh scripts/construir.sh                # gera _site/ (local: node scripts/servir.mjs → http://127.0.0.1:8996)
 node scripts/testar.mjs                # ligações, imagens, partilhas, noindex, contactos, rodapé e as frases que a lei proíbe
+sh scripts/construir.sh "" https://alup4.pt sim && FINAL=sim node scripts/testar.mjs _site "" https://alup4.pt   # o site final
+node scripts/indexnow.mjs --todas --url=https://alup4.pt   # avisar o Bing de todas as páginas (à mão)
 P=/ node _cliente/ferramentas/provar-a.mjs   # provas de interação no servidor local (orçamento, janela, filtros, menu)
 ```

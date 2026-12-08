@@ -1,12 +1,14 @@
 # O site da Alup4 no GitHub Pages, a cada envio para a main (e à mão: «Run workflow»).
-# Desenho C «Medida», na raiz e sozinho (o Paulo escolheu-o a 6 dez 2026); sempre com noindex e o robots.txt fechado
-# enquanto for pré-visualização. As imagens e os vídeos já vão feitos no repositório (scripts/imagens.py corre-se à mão
-# quando mudar media/).
+# Desenho C «Medida», na raiz e sozinho (o Paulo escolheu-o a 6 dez 2026).
 #
 # O ENDEREÇO: o domínio da marca (https://alup4.pt, com o DNS na Cloudflare e os registos do GitHub Pages em «DNS
 # only»), escolhido na variável do repositório SITE_URL (Settings → Secrets and variables → Actions → Variables). Sem
 # ela, o que o GitHub Pages dá ao repositório (https://renatovalente5.github.io/alup4/). O scripts/endereco.mjs explica
 # as regras.
+# No domínio o site abre-se ao Google (robots.txt com o mapa do site, canonical, noindex só nas legais e na 404, o
+# BingSiteAuth.xml e a chave do IndexNow) e, depois de publicar, avisa o Bing das páginas novas ou mudadas (IndexNow).
+# No endereço do GitHub Pages é uma pré-visualização: noindex em tudo e o robots.txt fechado.
+# As imagens e os vídeos já vão feitos no repositório (scripts/imagens.py corre-se à mão quando mudar media/).
 name: Publicar
 
 on:
@@ -25,48 +27,75 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    outputs:
+      site: ${{ steps.endereco.outputs.site }}
+      indexnow: ${{ steps.indexnow.outputs.urls }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
+          # o histórico todo: as datas do mapa do site saem do git (numa clonagem rasa sairiam erradas)
+          fetch-depth: 0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
+      - name: O endereço
+        id: endereco
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          SITE_BASE: ${{ vars.SITE_BASE }}
+        run: |
+          set -euo pipefail
+          SITE="$(node scripts/endereco.mjs site)"
+          BASE="$(node scripts/endereco.mjs base)"
+          FINAL="$(node scripts/endereco.mjs final)"
+          if [ "$FINAL" = sim ]; then MODO='final, aberto ao Google'; else MODO='pré-visualização, noindex'; fi
+          echo "o site: ${SITE}${BASE}/ (${MODO})"
+          { echo "site=$SITE"; echo "base=$BASE"; echo "final=$FINAL"; } >> "$GITHUB_OUTPUT"
       - name: Construir o site
         env:
-          SITE_URL: ${{ vars.SITE_URL }}
-          SITE_BASE: ${{ vars.SITE_BASE }}
-        run: |
-          set -euo pipefail
-          SITE="$(node scripts/endereco.mjs site)"
-          BASE="$(node scripts/endereco.mjs base)"
-          echo "o site: ${SITE}${BASE}/"
-          sh scripts/construir.sh "$BASE" "$SITE"
+          SITE: ${{ steps.endereco.outputs.site }}
+          BASE: ${{ steps.endereco.outputs.base }}
+          FINAL: ${{ steps.endereco.outputs.final }}
+        run: sh scripts/construir.sh "$BASE" "$SITE" "$FINAL"
       - name: Testar
         env:
-          SITE_URL: ${{ vars.SITE_URL }}
-          SITE_BASE: ${{ vars.SITE_BASE }}
-        run: node scripts/testar.mjs _site "$(node scripts/endereco.mjs base)"
+          SITE: ${{ steps.endereco.outputs.site }}
+          BASE: ${{ steps.endereco.outputs.base }}
+          FINAL: ${{ steps.endereco.outputs.final }}
+        run: node scripts/testar.mjs _site "$BASE" "$SITE"
       - name: Conferir o que sai
         env:
-          SITE_URL: ${{ vars.SITE_URL }}
-          SITE_BASE: ${{ vars.SITE_BASE }}
+          SITE: ${{ steps.endereco.outputs.site }}
+          BASE: ${{ steps.endereco.outputs.base }}
+          FINAL: ${{ steps.endereco.outputs.final }}
         run: |
           set -euo pipefail
-          SITE="$(node scripts/endereco.mjs site)"
-          BASE="$(node scripts/endereco.mjs base)"
           for f in _site/index.html _site/404.html _site/servicos/index.html _site/trabalhos/index.html \
                    _site/sobre/index.html _site/contactos/index.html _site/termos/index.html _site/privacidade/index.html; do
             test -f "$f" || { echo "FALTA $f"; exit 1; }
           done
-          grep -q 'name="robots" content="noindex' _site/index.html || { echo "a pré-visualização tem de ser noindex"; exit 1; }
-          grep -q 'Disallow: /' _site/robots.txt || { echo "o robots.txt tem de fechar tudo"; exit 1; }
+          if [ "$FINAL" = sim ]; then
+            grep -qF "<link rel=\"canonical\" href=\"${SITE}/\">" _site/index.html || { echo "a página inicial tem de levar o canonical ${SITE}/"; exit 1; }
+            if grep -q 'name="robots"' _site/index.html; then echo "no site final a página inicial não leva noindex"; exit 1; fi
+            grep -qxF "Sitemap: ${SITE}/sitemap.xml" _site/robots.txt || { echo "o robots.txt tem de dizer onde está o mapa do site"; exit 1; }
+            test -f _site/sitemap.xml && test -f _site/BingSiteAuth.xml || { echo "falta o sitemap.xml ou o BingSiteAuth.xml"; exit 1; }
+          else
+            grep -q 'name="robots" content="noindex' _site/index.html || { echo "a pré-visualização tem de ser noindex"; exit 1; }
+            grep -q 'Disallow: /' _site/robots.txt || { echo "o robots.txt tem de fechar tudo"; exit 1; }
+          fi
           grep -qF "<meta property=\"og:url\" content=\"${SITE}${BASE}/\"" _site/index.html || { echo "o endereço do site tem de ser ${SITE}${BASE}/"; exit 1; }
           case "$SITE" in
             *.github.io) ;;
             *) if grep -rlIF 'github.io' _site; then echo "sobrou o endereço do github.io"; exit 1; fi ;;
           esac
           echo "ok: $(find _site -type f | wc -l | tr -d ' ') ficheiros"
+      - name: O que mudou (para o IndexNow)
+        id: indexnow
+        if: steps.endereco.outputs.final == 'sim'
+        env:
+          SITE: ${{ steps.endereco.outputs.site }}
+        run: node scripts/indexnow.mjs --comparar --url="$SITE"
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
@@ -84,3 +113,29 @@ jobs:
     steps:
       - id: publicacao
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+
+  # Depois de publicar (antes o Bing viria buscar a versão antiga): avisa o IndexNow das páginas novas ou com data nova
+  # no mapa do site. Nunca faz falhar a publicação (scripts/indexnow.mjs).
+  avisar:
+    name: Avisar o Bing (IndexNow)
+    needs: [construir, publicar]
+    if: needs.construir.outputs.indexnow != '' && needs.construir.outputs.indexnow != '[]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/indexnow.mjs
+            content/marca.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: IndexNow
+        env:
+          URLS: ${{ needs.construir.outputs.indexnow }}
+          SITE: ${{ needs.construir.outputs.site }}
+        run: node scripts/indexnow.mjs --enviar --url="$SITE"

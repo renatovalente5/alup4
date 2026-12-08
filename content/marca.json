@@ -8,7 +8,10 @@
     "obras": "localizações das publicações: Tomar (set 2025), Caldas da Rainha (out 2025), Vale Covo – Bombarral (out 2025)",
     "orcamento": "legenda do reel do escadote: «📩 Peça já o seu orçamento sem compromisso!»; história do destaque «✅»: «Deseja fechar algum espaço? Peça já o seu orçamento»",
     "telefone": "as carrinhas da Alup4 na fotografia n.º 152 do WhatsApp do Paulo (8 dez 2026): «… ALUMÍNIO E PVC • PORTAS SECCIONADAS • AUTOMATISMOS • VIDROS • ESTORES · 918 742 693»",
-    "sobre": "Direct do Instagram, 8 dez 2026, 11:44: o texto do Paulo «Com 28 anos de experiência…», «gostava de colocar la isto»"
+    "sobre": "Direct do Instagram, 8 dez 2026, 11:44: o texto do Paulo «Com 28 anos de experiência…», «gostava de colocar la isto»",
+    "google": "a ficha no Google Maps (oficina.mapa, cid 6989066802095770002, vista a 8 dez 2026): «Paulo Pereira & Pereira - Aluminios, Lda», Trabalho em Alumínio, Estrada Nacional 366, Quinta dos Caniços FRC, 2550-305 Figueiros, 918 742 693, segunda a sexta das 8:00 às 17:00, 4,8 com 12 críticas, as coordenadas do marcador; ainda sem site",
+    "fundacao": "Directorio Amarelo: fundada em 1998; o texto do Paulo (8 dez 2026): «28 anos de experiência»",
+    "verificacoes": "bing: o código da conta do Renato no Bing Webmaster Tools (o mesmo em todos os sites); indexnow: a chave deste site (pública por desenho, scripts/indexnow.mjs)"
   },
   "nome": "Alup4",
   "descricao": "Caixilharia de alumínio e PVC em Figueiros, no Cadaval: janelas, portas, portões, portas seccionadas, gradeamentos e pérgolas, feitos na nossa oficina e montados por nós. Orçamento sem compromisso.",
@@ -23,8 +26,13 @@
     "morada": "Estrada Nacional 366, Quinta dos Caniços, Fração C",
     "codigo": "2550-305 Figueiros",
     "concelho": "Cadaval",
-    "mapa": "https://www.google.com/maps/search/?api=1&query=Quinta+dos+Cani%C3%A7os%2C+2550-305+Figueiros%2C+Cadaval"
+    "mapa": "https://www.google.com/maps?cid=6989066802095770002",
+    "geo": [39.274628, -9.051813],
+    "horario": { "dias": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "abre": "08:00", "fecha": "17:00" }
   },
+  "fundacao": "1998",
+  "outrosNomes": ["ALU·P4", "Alu P4"],
+  "verificacoes": { "bing": "DE1BA388910A8DC62D873CAEEF7B2BB8", "indexnow": "bef7314336d45b85c2b79f296cae5dce" },
   "empresa": {
     "nome": "Paulo Pereira & Pereira – Alumínios, Lda.",
     "nif": "504249495",

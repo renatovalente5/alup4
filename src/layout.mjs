@@ -1,5 +1,5 @@
 // O esqueleto de todas as páginas: <head>, cabeçalho e rodapé da proposta, e a barrinha para trocar de proposta.
-import { CFG, MARCA, esc, asset, absoluto, absolutoAsset, instagramUrl, facebookUrl, tiktokUrl } from './util.mjs';
+import { CFG, MARCA, SERVICOS, esc, asset, absoluto, absolutoAsset, instagramUrl, facebookUrl, tiktokUrl } from './util.mjs';
 
 export const PROPOSTAS = { a: 'Perfil', b: 'Oficina', c: 'Medida' };
 
@@ -15,7 +15,9 @@ function propostas(caminho) {
 
 export function documento(v, pg) {
   const nome = MARCA.nome;
-  const titulo = pg.inicio ? `${nome} — caixilharia de alumínio e PVC no Cadaval` : `${pg.titulo} · ${nome}`;
+  // o título da pesquisa: o das páginas de dentro diz o que lá está, com o sítio quando ajuda (pg.tituloPesquisa); o da
+  // partilha (og:title) e o das migalhas ficam o curto, o do menu
+  const titulo = pg.inicio ? `${nome} — caixilharia de alumínio e PVC no Cadaval` : `${pg.tituloPesquisa || pg.titulo} · ${nome}`;
   const descricao = pg.descricao || MARCA.descricao;
   const imagem = pg.imagem || absolutoAsset(`/assets/marca/partilha-${CFG.variante}.jpg`);
   const indexar = !CFG.previa && pg.indexar !== false;
@@ -29,7 +31,7 @@ export function documento(v, pg) {
 <meta name="color-scheme" content="light dark">
 <title>${esc(titulo)}</title>
 <meta name="description" content="${esc(descricao)}">
-${indexar ? `<link rel="canonical" href="${absoluto(pg.caminho)}">` : '<meta name="robots" content="noindex, nofollow">'}
+${indexar ? `<link rel="canonical" href="${absoluto(pg.caminho)}">` : `<meta name="robots" content="${CFG.previa ? 'noindex, nofollow' : 'noindex'}">`}
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_PT">
 <meta property="og:site_name" content="${esc(nome)}">
@@ -64,17 +66,28 @@ ${propostas(pg.caminho)}
 `;
 }
 
-/** Os dados estruturados da página inicial (o negócio e o site). */
+/** Os dados estruturados da página inicial: o site e a empresa, com o que diz a ficha dela no Google Maps (o mesmo
+ *  nome, morada, telefone e horário: é por aqui que o Google liga o site à ficha). */
 export function ldInicio() {
   const o = MARCA.oficina;
+  const empresa = absoluto('/#empresa');
   return [
-    { '@context': 'https://schema.org', '@type': 'WebSite', name: MARCA.nome, url: absoluto('/') },
+    { '@context': 'https://schema.org', '@type': 'WebSite', '@id': absoluto('/#site'), name: MARCA.nome, alternateName: MARCA.outrosNomes, url: absoluto('/'), inLanguage: 'pt-PT', publisher: { '@id': empresa } },
     {
-      '@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', name: MARCA.nome, legalName: MARCA.empresa.nome,
-      description: MARCA.descricao, url: absoluto('/'), logo: absolutoAsset('/assets/marca/logo-1280.png'), image: absolutoAsset('/assets/marca/partilha-a.jpg'),
-      email: MARCA.email, vatID: `PT${MARCA.empresa.nif}`, slogan: MARCA.lema,
+      '@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', '@id': empresa,
+      name: MARCA.nome, alternateName: MARCA.outrosNomes, legalName: MARCA.empresa.nome, description: MARCA.descricao,
+      url: absoluto('/'), logo: absolutoAsset('/assets/marca/logo-1280.png'), image: absolutoAsset(`/assets/marca/partilha-${CFG.variante}.jpg`),
+      telephone: `+351 ${MARCA.telefone}`, email: MARCA.email, vatID: `PT${MARCA.empresa.nif}`, slogan: MARCA.lema, foundingDate: MARCA.fundacao,
       address: { '@type': 'PostalAddress', streetAddress: o.morada, postalCode: o.codigo.split(' ')[0], addressLocality: 'Figueiros', addressRegion: o.concelho, addressCountry: 'PT' },
-      sameAs: [instagramUrl(), facebookUrl(), tiktokUrl()],
+      geo: { '@type': 'GeoCoordinates', latitude: o.geo[0], longitude: o.geo[1] },
+      hasMap: o.mapa,
+      openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: o.horario.dias, opens: o.horario.abre, closes: o.horario.fecha }],
+      areaServed: [o.concelho, ...MARCA.locais].map((name) => ({ '@type': 'City', name })),
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog', name: 'Serviços',
+        itemListElement: SERVICOS.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.nome, description: s.frase, url: absoluto(`/servicos/#${s.id}`) } })),
+      },
+      sameAs: [instagramUrl(), facebookUrl(), tiktokUrl(), o.mapa],
     },
   ];
 }
