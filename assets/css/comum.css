@@ -35,8 +35,9 @@ p, li, dd, label { text-wrap: pretty; }
 /* o que a marca ainda não disse (só na pré-visualização; um teste não deixa ir para o ar) */
 .por-confirmar { background: #fff3b0; color: #5c4400; border-radius: 4px; padding: 0 .3em; font-size: .92em; }
 
-/* a nota que a lei pede junto do número de telefone, mais pequena */
-.chamada { font-size: .8em; opacity: .78; white-space: nowrap; }
+/* a nota que a lei pede junto do número de telefone, mais pequena mas sem opacidade: tem de se ler (o cinzento do
+   texto dá 5,8:1 no branco; com opacidade .78 dava 3,6:1) */
+.chamada { font-size: .8em; white-space: nowrap; }
 
 /* Livro de Reclamações: discreto, com a letra e a cor das ligações ao lado (só no rodapé) */
 .lr-discreto { display: inline-flex; align-items: center; gap: .4em; min-height: 24px; color: inherit; font: inherit; text-decoration: none; white-space: nowrap; }
