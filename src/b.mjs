@@ -188,7 +188,6 @@ ${janelaObra()}`;
 }
 
 function sobre() {
-  const icones = ['oficina', 'janela', 'regua'];
   return `${topoPagina(SOBRE.titulo, SOBRE.frase)}
 <figure class="sobre__banner">${foto('portao-madeira-montagem', { alt: 'Um portão com réguas a imitar madeira a ser montado na bancada da oficina da Alup4', sizes: '(min-width: 1240px) 1200px, 100vw' })}</figure>
 <div class="sobre">
@@ -197,7 +196,7 @@ function sobre() {
     <p class="sobre__onde">${esc(SOBRE.onde)}</p>
   </div>
   <div class="sobre__lado">
-    <ul class="sobre__factos">${SOBRE.factos.map((f, i) => `<li><span class="sobre__icone">${icone(icones[i])}</span><span class="sobre__facto"><strong>${esc(f.t)}</strong><span>${esc(f.d)}</span></span></li>`).join('')}</ul>
+    <ul class="sobre__factos">${SOBRE.factos.map((f) => `<li><span class="sobre__icone">${icone(f.icone)}</span><span class="sobre__facto"><strong>${esc(f.t)}</strong><span>${esc(f.d)}</span></span></li>`).join('')}</ul>
     ${oficinaHtml('oficina')}
   </div>
 </div>`;

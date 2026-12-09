@@ -121,7 +121,6 @@
     "texto": "Portas de entrada em alumínio, feitas na nossa oficina: a imitar madeira, com vidro, com frisos ou com puxador vertical em inox.",
     "fotos": [
       "porta-madeira",
-      "porta-arco",
       "porta-antracite",
       "porta-laranja",
       "porta-arco-branca",
@@ -283,7 +282,7 @@
   },
   {
     "id": "escadote",
-    "titulo": "Escadote de fruta",
+    "titulo": "Escadote de alumínio",
     "data": "2026-07",
     "local": "",
     "servicos": [

@@ -64,7 +64,7 @@ export const servico = (id) => SERVICOS.find((s) => s.id === id);
 export const obra = (id) => OBRAS.find((o) => o.id === id);
 export const nomesServicos = (o) => o.servicos.map((id) => servico(id).curto);
 /** «Tomar · set 2025»; sem sítio nem data (as obras das fotografias do WhatsApp), o serviço: «Portões». */
-export const ondeQuando = (o) => [o.local, o.data && quando(o.data)].filter(Boolean).join(' · ') || nomesServicos(o)[0];
+export const ondeQuando = (o) => [o.local, o.data && quando(o.data)].filter(Boolean).join('\u00a0· ') || nomesServicos(o)[0];
 export const telUrl = () => `tel:+351${MARCA.telefone.replace(/\s+/g, '')}`;
 export const altObra = (o, nomeFoto, i = 0) => {
   const antes = o.antes === nomeFoto;

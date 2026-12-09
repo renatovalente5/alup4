@@ -63,7 +63,6 @@ function rodape() {
         <li><a href="${url('/contactos/')}">Pedir orçamento</a></li>
         <li><a href="${telUrl()}">${esc(MARCA.telefone)}</a> ${NOTA_CHAMADA}</li>
         <li><a href="${emailUrl()}">${esc(MARCA.email)}</a></li>
-        <li><span>Oficina em ${esc(MARCA.zona)}</span></li>
       </ul>
     </div>
   </div>
@@ -81,10 +80,10 @@ const seta = icone('seta');
 // Capas mais limpas do que a primeira fotografia da publicação (a janela mostra-as todas, pela ordem delas).
 const CAPAS = { 'portoes-bombarral': 'bombarral-1' };
 
-// Em todos os cartões o mesmo: o serviço e, quando se sabe, o sítio («Portões · Vale Covo, Bombarral»). As datas ficam
-// só na janela: metade das obras (as fotografias do WhatsApp) não as tem. O «·» fica agarrado às duas palavras do lado
-// (nunca sozinho no fim da linha), e o resto parte normalmente (num cartão estreito do telemóvel não pode ir inteiro).
-const servicoOndeHtml = (o) => `${esc(nomesServicos(o)[0])}${o.local ? `&nbsp;·&nbsp;${esc(o.local)}` : ''}`;
+// Em todos os cartões o mesmo: o serviço e, quando se sabe, o sítio numa linha só dele, por baixo («Portões» e «Vale
+// Covo, Bombarral»). Com «Portões · Vale Covo, Bombarral» numa linha, os cartões estreitos do telemóvel partiam os nomes
+// a meio. As datas ficam só na janela: metade das obras (as fotografias do WhatsApp) não as tem.
+const servicoOndeHtml = (o) => `${esc(nomesServicos(o)[0])}${o.local ? `<span class="obra__local">${esc(o.local)}</span>` : ''}`;
 
 const cartaoObra = (o, { capa = CAPAS[o.id] || o.fotos[0], botao = false, sizes }) => {
   const dentro = `<span class="obra__foto">${foto(capa, { alt: '', sizes })}${o.video ? `<span class="obra__video">${icone('play')}Vídeo</span>` : ''}</span>
@@ -107,7 +106,7 @@ const TIRAS = [
   ['laminas-1', 'Portão e vedação de lâminas horizontais em alumínio antracite numa moradia nova'],
   null,
   ['seccionado-madeira-1', 'Portão seccionado a imitar madeira numa moradia de paredes cor de laranja'],
-  ['porta-madeira', 'Porta de entrada de alumínio a imitar madeira, com puxador vertical e vidro fosco ao lado'],
+  ['porta-antracite', 'Porta de alumínio antracite com puxador vertical em inox, na oficina'],
 ];
 
 // Os trabalhos da fila (com a fotografia de capa de cada um, diferente das da faixa da capa e das dos serviços).
@@ -233,7 +232,7 @@ function sobre() {
 </div>
 <section class="sobre" aria-label="A Alup4">
   <div class="sobre__texto">${SOBRE.texto.map((t) => `<p>${esc(t)}</p>`).join('')}</div>
-  <ul class="sobre__factos">${SOBRE.factos.map((f, i) => `<li><span class="sobre__icone">${icone(['oficina', 'janela', 'regua'][i])}</span><strong>${esc(f.t)}</strong><span>${esc(f.d)}</span></li>`).join('')}</ul>
+  <ul class="sobre__factos">${SOBRE.factos.map((f) => `<li><span class="sobre__icone">${icone(f.icone)}</span><strong>${esc(f.t)}</strong><span>${esc(f.d)}</span></li>`).join('')}</ul>
   <p class="sobre__onde">${esc(SOBRE.onde)}</p>
   ${oficinaHtml('oficina')}
 </section>

@@ -24,6 +24,10 @@
     doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') fecharMenu(true); });
     $$('a', menu).forEach(function (a) { a.addEventListener('click', function () { fecharMenu(false); }); });
     $$('[data-menu-fechar]').forEach(function (b) { b.addEventListener('click', function () { fecharMenu(true); }); });
+    menu.addEventListener('focusout', function (e) {
+      var para = e.relatedTarget;
+      if (!menu.hidden && para && !menu.contains(para) && para !== botaoMenu) fecharMenu(false);
+    });
     window.addEventListener('resize', function () { if (window.innerWidth >= 1000) fecharMenu(false); });
   }
 
@@ -153,6 +157,7 @@
     var tit = corpo.querySelector('[id$="-titulo"]'); if (tit) janela.setAttribute('aria-labelledby', tit.id);
     origem = botao || null;
     janela.showModal(); html.classList.add('janela-aberta');
+    janela.focus({ preventScroll: true });
     corpo.scrollTop = 0;
     $$('video[data-video]', corpo).forEach(function (v) { v.preload = 'auto'; if (!menosMovimento) tocar(v); else v.controls = true; });
     if (history.replaceState) history.replaceState(null, '', '#obra=' + id);
@@ -288,7 +293,8 @@
       if (c) { c.checked = true; setTimeout(function () { form.scrollIntoView({ block: 'start' }); }, 0); }
     }
     var aviso = doc.createElement('p'); aviso.className = 'orcamento__aviso'; aviso.setAttribute('role', 'alert'); aviso.hidden = true;
-    var fimForm = form.querySelector('[class$="__fim"]');
+    var fimForm = form.querySelector('[class$="__fim"]'), nota = form.querySelector('[class$="__nota"]');
+    if (nota) nota.setAttribute('aria-live', 'polite');
     if (fimForm) fimForm.insertBefore(aviso, fimForm.firstChild); else form.appendChild(aviso);
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -308,6 +314,12 @@
       var assunto = 'Pedido de orçamento' + (servs.length ? ' — ' + servs.join(', ') : '');
       var destino = 'mailto:' + email + '?subject=' + encodeURIComponent(assunto) + '&body=' + encodeURIComponent(linhas.join('\n'));
       (window.__abrirEmail || function (u) { location.href = u; })(destino); // o gancho só existe nas provas
+      // sem programa de email (num computador) nada abre: a nota de baixo passa a dizer para onde escrever
+      if (nota && !nota.hasAttribute('data-depois')) {
+        nota.setAttribute('data-depois', '');
+        var em = doc.createElement('span'); em.className = 'orcamento__email'; em.textContent = email;
+        nota.textContent = 'Se o email não abriu, escreva para '; nota.appendChild(em); nota.appendChild(doc.createTextNode('.'));
+      }
     });
   }
 

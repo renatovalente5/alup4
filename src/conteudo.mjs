@@ -26,10 +26,10 @@ export const SOBRE = {
     'Trabalhamos com dedicação e atenção ao detalhe em cada projeto, garantindo soluções duráveis, eficientes e com acabamentos de excelência.',
     'A confiança dos nossos clientes é o reflexo da consistência e profissionalismo que nos definem há quase três décadas.',
   ],
+  // (sem «Oficina própria, em Figueiros, no Cadaval»: o cartão da oficina, logo abaixo, diz o mesmo com a morada)
   factos: [
-    { t: 'Oficina própria', d: 'em Figueiros, no Cadaval' },
-    { t: 'Alumínio e PVC', d: 'com ou sem corte térmico' },
-    { t: 'Fabrico e montagem', d: 'do corte ao último acabamento' },
+    { t: 'Alumínio e PVC', d: 'com ou sem corte térmico', icone: 'janela' },
+    { t: 'Fabrico e montagem', d: 'do corte ao último acabamento', icone: 'regua' },
   ],
   onde: 'Já montámos em Tomar, nas Caldas da Rainha e no Bombarral, entre outros sítios.',
 };
@@ -64,7 +64,7 @@ export const oficinaHtml = (classe = 'oficina') => `<div class="${classe}">
 </div>`;
 
 /** A linha discreta com quem é a empresa (a lei pede acesso fácil; o rodapé não a leva). */
-export const identificacaoLinha = () => `<p class="identificacao-linha">${esc(e.nome)} · NIPC ${esc(e.nif)} · Sede: ${esc(e.morada)}</p>`;
+export const identificacaoLinha = () => `<p class="identificacao-linha">${esc(e.nome)}&nbsp;· NIPC&nbsp;${esc(e.nif)}&nbsp;· Sede: ${esc(e.morada)}</p>`;
 
 export const identificacao = () => `<ul class="identificacao">
   <li><span>Empresa</span> ${esc(e.nome)} (sociedade por quotas)</li>
@@ -142,7 +142,7 @@ export const visorHtml = () => `<dialog class="visor" data-visor aria-label="Fot
 export const botaoAmpliar = () => `<button class="ampliar" type="button" aria-label="Ver a fotografia em grande">${icone('ampliar')}</button>`;
 
 /** A janela onde os trabalhos se abrem (uma por página). */
-export const janelaObra = (classe = 'janela') => `<dialog class="${classe}" data-janela aria-label="Trabalho">
+export const janelaObra = (classe = 'janela') => `<dialog class="${classe}" data-janela aria-label="Trabalho" tabindex="-1">
   <button class="${classe}__fechar" type="button" data-fechar aria-label="Fechar">${icone('fechar')}</button>
   <div class="${classe}__corpo" data-janela-corpo></div>
 </dialog>`;
@@ -155,7 +155,7 @@ export const TERMOS = {
 <h2>1. Quem somos</h2>
 ${identificacao()}
 <h2>2. Orçamentos</h2>
-<p>Os orçamentos são gratuitos e sem compromisso. Fazemo-los a partir das medidas e das fotografias que nos envia, ou depois de vermos o local. Cada orçamento descreve o trabalho, os materiais, o prazo e o preço com IVA, e as condições de pagamento.</p>
+<p>Os orçamentos são gratuitos e sem compromisso. <span class="sem-quebra">Fazemo-los</span> a partir das medidas e das fotografias que nos envia, ou depois de vermos o local. Cada orçamento descreve o trabalho, os materiais, o prazo e o preço com IVA, e as condições de pagamento.</p>
 <h2>3. Fabrico e montagem</h2>
 <p>Os trabalhos são feitos à medida na nossa oficina e montados por nós. O que mudar depois do orçamento aceite (medidas, materiais, cores ou trabalhos a mais) fica combinado por escrito, com o preço, antes de ser feito.</p>
 <h2>4. Litígios e reclamações</h2>
@@ -173,7 +173,7 @@ ${identificacao()}
 <ul>
   <li><strong>Pedidos de orçamento e mensagens:</strong> o nome, o contacto, o local da obra, as medidas, as fotografias e o que nos diz ao telefone ou nos escreve por email, no Instagram ou no Facebook, para responder e fazer o orçamento (diligências pré-contratuais). Guardamos estas mensagens até 12 meses depois da última troca.</li>
   <li><strong>Trabalhos:</strong> o nome, a morada da obra, o contacto e o NIF, para fazer o trabalho e passar as faturas (execução do contrato e obrigações fiscais). As faturas guardam-se 10 anos, como a lei fiscal obriga.</li>
-  <li><strong>Este site</strong> não usa cookies nem estatísticas. O formulário do orçamento não guarda nada: só escreve o email e abre-o no seu programa de email, onde decide se o envia.</li>
+  <li><strong>Este site</strong> não usa cookies nem estatísticas. O formulário do orçamento não guarda nada: só escreve o email e <span class="sem-quebra">abre-o</span> no seu programa de email, onde decide se o envia.</li>
 </ul>
 <h2>A quem os damos</h2>
 ${destinatariosHtml({ alojamento: 'github-pages', email: 'microsoft', instagram: true, facebookPage: true }, { formato: 'lista' })}

@@ -43,8 +43,8 @@
     "id": "seccionadas",
     "nome": "Portas seccionadas",
     "curto": "Portas seccionadas",
-    "frase": "Portões de garagem seccionados, com motor, que sobem junto ao teto.",
-    "texto": "A porta seccionada abre para cima e fica rente ao teto da garagem, por isso não ocupa espaço à frente nem dentro. Trocamos portas antigas por seccionadas e montamos o motor.",
+    "frase": "Portas de garagem que abrem para cima, com motor.",
+    "texto": "Ficam rentes ao teto, por isso não ocupam espaço à frente nem dentro da garagem. Também trocamos portas antigas por seccionadas.",
     "foto": "tomar-seccionada",
     "alt": "Portão seccionado verde-escuro numa garagem em Tomar",
     "fotos": [
@@ -63,19 +63,19 @@
     "id": "portas",
     "nome": "Portas de entrada e interiores",
     "curto": "Portas",
-    "frase": "Portas de alumínio lisas, com vidro ou com puxador vertical, de entrada e de interior.",
-    "texto": "Portas de entrada e portas interiores em alumínio, feitas à medida, em branco, antracite ou noutra cor: lisas, com frisos, com vidro fosco ou com puxador vertical em inox.",
-    "foto": "porta-arco",
-    "alt": "Porta de entrada de alumínio antracite com vidro e puxador curvo",
+    "frase": "Portas de alumínio feitas à medida, para a entrada e para dentro de casa.",
+    "texto": "Em branco, antracite, a imitar madeira ou noutra cor: lisas, com frisos, com vidro fosco ou com puxador vertical em inox.",
+    "foto": "porta-madeira",
+    "alt": "Porta de entrada de alumínio a imitar madeira, com puxador vertical e vidro fosco ao lado",
     "fotos": [
-      "porta-madeira",
-      "porta-antracite",
-      "porta-laranja"
+      "porta-azul",
+      "porta-laranja",
+      "porta-arco-branca"
     ],
     "altFotos": {
-      "porta-madeira": "Porta de entrada de alumínio a imitar madeira, com puxador vertical e vidro fosco ao lado",
-      "porta-antracite": "Porta de alumínio antracite com puxador vertical em inox, na oficina",
-      "porta-laranja": "Porta de alumínio cor de laranja com frisos verticais, na oficina"
+      "porta-azul": "Porta de entrada de alumínio almofadada, azul-clara, numa parede amarela",
+      "porta-laranja": "Porta de alumínio cor de laranja com frisos verticais, na oficina",
+      "porta-arco-branca": "Porta de entrada branca, com vidro curvo e vidros foscos dos lados, vista de dentro"
     },
     "_fonte": "publicação DO_elU0iITi («portas e janelas interiores em alumínio»); destaque «Portas» (branca almofadada, antracite com puxador vertical, laranja, com vidro, com frisos)"
   },
@@ -103,7 +103,7 @@
     "id": "escadotes",
     "nome": "Escadotes de fruta",
     "curto": "Escadotes de fruta",
-    "frase": "Escadotes de alumínio para a apanha da fruta, feitos à medida e soldados na nossa oficina.",
+    "frase": "Escadotes de alumínio para a apanha da fruta.",
     "texto": "Cada escadote é feito para o trabalho de quem o encomenda: resistente, funcional e duradouro. Cortamos, soldamos e montamos tudo na oficina, passo a passo.",
     "foto": "escadote",
     "alt": "Escadote de alumínio para a apanha da fruta, acabado, à porta da oficina",

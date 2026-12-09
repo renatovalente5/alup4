@@ -100,7 +100,7 @@ main > * { width: min(var(--largura), 100% - 2 * var(--margem)); margin-inline: 
 .secao__nota .icone { width: 20px; height: 20px; color: var(--azul); }
 
 /* os serviços em separadores: as pastilhas em cima e um só cartão que muda no sítio */
-.separadores__lista { display: flex; gap: 8px; padding: 4px; margin: -4px; overflow-x: auto; scrollbar-width: none; }
+.separadores__lista { display: flex; gap: 8px; padding: 6px; margin: -6px; overflow-x: auto; scrollbar-width: none; }
 .separadores__lista::-webkit-scrollbar { display: none; }
 .separadores__lista [role="tab"] { flex: none; min-height: 44px; padding: 0 19px; border-radius: 999px; background: #fff; box-shadow: var(--sombra-fina); color: var(--tinta); font-size: 15.5px; font-weight: 500; transition: background-color .2s, color .2s, box-shadow .2s; }
 .separadores__lista [role="tab"]:hover { box-shadow: 0 1px 2px rgb(15 27 42 / .06), inset 0 0 0 1px #c9d6e4; }
@@ -114,8 +114,6 @@ main > * { width: min(var(--largura), 100% - 2 * var(--margem)); margin-inline: 
 /* onde cada fotografia fica melhor cortada a 4:3 e a 16:10 */
 [data-painel="janelas"] img, #janelas .servico__foto img { object-position: 50% 58%; }
 [data-painel="portoes"] img, #portoes .servico__foto img { object-position: 50% 42%; }
-[data-painel="portas"] img { object-position: 50% 68%; }
-#portas .servico__foto img { object-position: 50% 66%; }
 [data-painel="gradeamentos"] img, #gradeamentos .servico__foto img { object-position: 50% 52%; }
 [data-painel="escadotes"] img { object-position: 50% 8%; }
 #escadotes .servico__foto img { object-position: 50% 4%; }
@@ -146,9 +144,11 @@ ul.obras-fila { display: grid; grid-auto-flow: column; grid-auto-columns: calc((
 .obra__texto { display: flex; flex-direction: column; gap: 3px; padding: 12px 10px 8px; }
 .obra__texto strong { font-size: 17px; font-weight: 600; letter-spacing: -.012em; line-height: 1.25; }
 .obra__texto span { color: var(--cinza); font-size: 14.5px; line-height: 1.35; }
+.obra__local { display: block; }
 @media (min-width: 1000px) and (max-width: 1199px) { ul.obras-fila { grid-auto-columns: calc((100% - 2 * 20px) / 3); } }
 @media (max-width: 999px) {
   ul.obras-fila { grid-auto-columns: 42%; gap: 16px; margin-inline: calc(-1 * var(--margem)); padding-inline: var(--margem); scroll-padding-inline: var(--margem); }
+  .separadores__lista { margin-inline: calc(-1 * var(--margem)); padding-inline: var(--margem); scroll-padding-inline: var(--margem); }
   .setas { display: none; }
 }
 @media (max-width: 599px) {
@@ -204,7 +204,7 @@ ul.obras-fila { display: grid; grid-auto-flow: column; grid-auto-columns: calc((
   .obras-grelha > li { width: calc((100% - 16px) / 2); }
 }
 @media (max-width: 599px) {
-  .filtros { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin: 22px calc(-1 * var(--margem)) 0; padding: 4px var(--margem); }
+  .filtros { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin: 20px calc(-1 * var(--margem)) 0; padding: 6px var(--margem); }
   .filtros::-webkit-scrollbar { display: none; }
   .filtros button { flex: none; }
   .obras-grelha { gap: 12px; }
@@ -229,6 +229,8 @@ ul.obras-fila { display: grid; grid-auto-flow: column; grid-auto-columns: calc((
 .galeria__texto { position: sticky; top: 0; align-self: start; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 44px 36px 36px 22px; }
 .galeria__onde { display: inline-flex; align-items: center; gap: 9px; color: var(--cinza); font-size: 15px; font-weight: 500; }
 .galeria__titulo { font-size: 32px; letter-spacing: -0.03em; }
+.galeria__onde, .galeria__titulo { padding-right: 48px; }
+.janela:focus-visible { outline: none; }
 .galeria__texto > p:not(.galeria__onde) { color: var(--tinta); }
 .galeria__servicos { display: flex; flex-wrap: wrap; gap: 6px; }
 .galeria__servicos li { padding: 6px 13px; border-radius: 999px; background: var(--azul-claro); color: var(--azul); font-size: 14px; font-weight: 500; }
@@ -292,7 +294,7 @@ html.visor-aberto { overflow: hidden; }
 .sobre { max-width: 760px; padding-top: clamp(40px, 5vw, 64px); text-align: center; }
 .sobre__texto p { font-size: clamp(18px, 1.6vw, 20px); line-height: 1.55; }
 .sobre__texto p + p { margin-top: 16px; }
-.sobre__factos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: clamp(36px, 4.5vw, 52px); }
+.sobre__factos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: clamp(36px, 4.5vw, 52px); }
 .sobre__factos li { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 24px 16px 22px; border-radius: 18px; background: #fff; box-shadow: var(--sombra); }
 .sobre__icone { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-bottom: 8px; border-radius: 50%; background: var(--azul-claro); color: var(--azul); }
 .sobre__factos strong { font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
@@ -360,8 +362,9 @@ html.visor-aberto { overflow: hidden; }
 .orcamento__chip input:focus-visible + span { outline: 2px solid var(--azul); outline-offset: 2px; }
 .orcamento__campos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .orcamento__campo { display: block; }
-.orcamento input[type="text"], .orcamento input[type="tel"], .orcamento textarea { width: 100%; padding: 14px 16px; border: 1px solid var(--linha); border-radius: 16px; background: var(--fundo); font-size: 17px; line-height: 1.4; transition: border-color .15s, box-shadow .15s, background-color .15s; }
+.orcamento input[type="text"], .orcamento input[type="tel"], .orcamento textarea { width: 100%; padding: 14px 16px; border: 1px solid #8592a3; border-radius: 16px; background: var(--fundo); font-size: 17px; line-height: 1.4; transition: border-color .15s, box-shadow .15s, background-color .15s; }
 .orcamento ::placeholder { color: var(--cinza); opacity: 1; }
+.orcamento__email { color: var(--tinta); font-weight: 600; -webkit-user-select: all; user-select: all; }
 .orcamento input:focus, .orcamento textarea:focus { outline: none; border-color: var(--azul); background: #fff; box-shadow: 0 0 0 4px rgb(0 74 140 / .14); }
 /* Com o telemóvel em modo escuro, o browser pintaria de escuro o preenchimento automático: fica como no modo claro. */
 @media (prefers-color-scheme: dark) {
@@ -382,6 +385,8 @@ html.visor-aberto { overflow: hidden; }
 .legal p, .legal li { font-size: 16.5px; }
 .legal p + p { margin-top: 12px; }
 .legal ul { display: flex; flex-direction: column; gap: 8px; padding-left: 20px; }
+.legal p + ul, .legal ul + p { margin-top: 12px; }
+.sem-quebra { white-space: nowrap; }
 .legal a { color: var(--azul); }
 .legal .identificacao { gap: 8px; padding: 18px 20px !important; border-radius: 18px; background: var(--fundo); list-style: none; }
 .identificacao li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 0 12px; align-items: baseline; }
