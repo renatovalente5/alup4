@@ -71,6 +71,48 @@
     });
   });
 
+  /* ——— fotografias dos serviços: a miniatura que se toca passa para a fotografia grande ———
+     A nova carrega e descodifica primeiro (com o srcset da miniatura e o sizes da grande); só então entra, por baixo
+     da que lá estava, que desvanece e sai. A fotografia principal volta com o enquadramento dela (o do CSS); as
+     outras vão ao centro. Se a grande ficou quase toda fora do ecrã (no telemóvel), a página sobe até ela. */
+  $$('[data-fotos]').forEach(function (cartao) {
+    var grande = $('[data-fotos-grande]', cartao), minis = $$('[data-fotos-mini]', cartao), pedida = null;
+    if (!grande || !minis.length) return;
+    minis.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (b.getAttribute('aria-current') === 'true') return;
+        minis.forEach(function (x) { if (x === b) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
+        var mini = $('img', b), atual = $('img:not(.sai)', grande);
+        var nova = new Image();
+        nova.decoding = 'async';
+        nova.sizes = atual.getAttribute('sizes');
+        nova.srcset = mini.getAttribute('srcset');
+        nova.src = mini.getAttribute('src');
+        nova.width = +mini.getAttribute('width'); nova.height = +mini.getAttribute('height');
+        nova.alt = mini.alt;
+        if (!b.hasAttribute('data-principal')) nova.style.objectPosition = '50% 50%';
+        pedida = nova;
+        (nova.decode ? nova.decode() : Promise.resolve()).catch(function () {}).then(function () {
+          if (pedida !== nova) return; // entretanto tocou-se noutra
+          $$('img.sai', grande).forEach(function (x) { x.remove(); });
+          var velha = $('img', grande);
+          grande.insertBefore(nova, velha);
+          if (menosMovimento) velha.remove();
+          else {
+            velha.classList.add('sai'); velha.alt = ''; velha.setAttribute('aria-hidden', 'true');
+            void velha.offsetWidth; // a transição parte da opacidade inteira
+            velha.style.opacity = '0';
+            var tirar = function () { if (velha.parentNode) velha.remove(); };
+            velha.addEventListener('transitionend', tirar); setTimeout(tirar, 700);
+          }
+          var r = grande.getBoundingClientRect(), topo = 84; // a cápsula do cabeçalho acaba aos 76 px
+          var vista = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, topo);
+          if (vista < r.height * 0.6) grande.scrollIntoView({ block: 'nearest', behavior: menosMovimento ? 'auto' : 'smooth' });
+        });
+      });
+    });
+  });
+
   /* ——— filtros dos trabalhos (mudam só a lista, a página fica onde está) ——— */
   var listaObras = $('[data-obras]');
   if (listaObras) {

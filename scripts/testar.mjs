@@ -146,6 +146,17 @@ for (const f of paginas) {
   for (const [, href] of h.matchAll(/href="(tel:[^"]+)"/g)) if (href !== `tel:+351${numero}`) falha(f, `telefone errado: ${href}`);
   const main = (h.match(/<main[\s\S]*?<\/main>/) || [''])[0];
   if (/class="lr-/.test(main) && !/termos/.test(f)) falha(f, 'o Livro de Reclamações só vai no rodapé');
+  // as miniaturas dos serviços: botões com nome (o alt da miniatura), a 1.ª é a fotografia grande e é a que está à vista
+  for (const [cartao] of h.matchAll(/<article\b[^>]*data-fotos[\s\S]*?<\/article>/g)) {
+    const grande = (cartao.match(/data-fotos-grande>(<img\b[^>]*>)/) || [])[1];
+    const minis = [...cartao.matchAll(/<button\b([^>]*)data-fotos-mini([^>]*)>(<img\b[^>]*>)<\/button>/g)];
+    if (!grande || minis.length < 2 || minis.length > 4) { falha(f, `miniaturas mal feitas num serviço: ${cartao.slice(0, 80)}`); continue; }
+    const attr = (tag, a) => (tag.match(new RegExp(`\\s${a}="([^"]*)"`)) || [])[1];
+    if (minis.some(([, , , img]) => !(attr(img, 'alt') || '').trim())) falha(f, 'miniatura sem texto alternativo (é o nome do botão)');
+    const atuais = minis.filter(([, a, b]) => /aria-current="true"/.test(a + b));
+    if (atuais.length !== 1 || atuais[0] !== minis[0] || !/data-principal/.test(minis[0][1] + minis[0][2])) falha(f, 'a 1.ª miniatura devia ser a principal e a única à vista');
+    if (attr(minis[0][3], 'srcset') !== attr(grande, 'srcset') || attr(minis[0][3], 'alt') !== attr(grande, 'alt')) falha(f, 'a 1.ª miniatura não é a fotografia grande');
+  }
 }
 if (!existsSync(join(site, 'assets/css/c.css'))) falha(site, 'falta assets/css/c.css');
 

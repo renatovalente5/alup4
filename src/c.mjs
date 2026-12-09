@@ -174,15 +174,29 @@ function inicio() {
 }
 
 // ——— páginas de dentro ———
+// As miniaturas de cada serviço são botões: a que se toca passa para a fotografia grande (o site.js troca-a no sítio,
+// com o srcset da própria miniatura). A primeira é a fotografia grande, para se poder voltar a ela; a que está à vista
+// tem o anel azul (aria-current). O texto alternativo de cada uma é o nome do botão e passa para a fotografia grande.
+const altFoto = (s, f) => {
+  const alt = s.altFotos?.[f];
+  if (!alt) throw new Error(`Falta o texto alternativo de ${f} em «${s.id}» (content/servicos.json, altFotos)`);
+  return alt;
+};
+const miniaturas = (s) => {
+  if (!s.fotos.length) return '';
+  const todas = [[s.foto, s.alt], ...s.fotos.slice(0, 3).map((f) => [f, altFoto(s, f)])];
+  return `<ul class="servico__mini" aria-label="Fotografias">${todas.map(([f, alt], i) => `<li><button type="button" data-fotos-mini${i ? '' : ' data-principal aria-current="true"'}>${foto(f, { alt, sizes: '64px' })}</button></li>`).join('')}</ul>`;
+};
+
 function servicos() {
-  const cartoes = SERVICOS.map((s) => `<article class="servico" id="${s.id}" aria-labelledby="t-${s.id}">
-  <figure class="servico__foto">${foto(s.foto, { alt: s.alt, sizes: '(min-width: 1000px) 530px, (min-width: 800px) 46vw, 92vw' })}</figure>
+  const cartoes = SERVICOS.map((s) => `<article class="servico" id="${s.id}" aria-labelledby="t-${s.id}"${s.fotos.length ? ' data-fotos' : ''}>
+  <figure class="servico__foto"${s.fotos.length ? ' data-fotos-grande' : ''}>${foto(s.foto, { alt: s.alt, sizes: '(min-width: 1000px) 530px, (min-width: 800px) 46vw, 92vw' })}</figure>
   <div class="servico__texto">
     <h2 id="t-${s.id}">${esc(s.nome)}</h2>
     <p class="servico__frase">${esc(s.frase)}</p>
     <p>${esc(s.texto)}</p>
     <div class="servico__pe">
-      ${s.fotos.length ? `<ul class="servico__mini">${s.fotos.slice(0, 3).map((f) => `<li>${foto(f, { alt: '', sizes: '72px' })}</li>`).join('')}</ul>` : ''}
+      ${miniaturas(s)}
       <a class="ligacao" href="${url('/contactos/')}#servico=${s.id}">Pedir orçamento${seta}</a>
     </div>
   </div>

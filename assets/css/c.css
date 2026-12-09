@@ -164,14 +164,21 @@ ul.obras-fila { display: grid; grid-auto-flow: column; grid-auto-columns: calc((
 /* serviços: seis cartões em duas colunas */
 .servicos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .servico { display: flex; flex-direction: column; padding: 10px; border-radius: 32px; background: #fff; box-shadow: var(--sombra); scroll-margin-top: 12px; }
-.servico__foto { aspect-ratio: 16 / 10; border-radius: 24px; overflow: hidden; background: var(--vazio); }
+.servico__foto { position: relative; aspect-ratio: 16 / 10; border-radius: 24px; overflow: hidden; background: var(--vazio); }
+/* a fotografia que sai fica por cima da nova e desvanece (o site.js tira-a no fim) */
+.servico__foto > img.sai { position: absolute; inset: 0; transition: opacity .3s ease; pointer-events: none; }
 .servico__texto { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 24px 20px 12px; }
 .servico h2 { font-size: clamp(25px, 2.4vw, 30px); letter-spacing: -0.028em; }
 .servico__frase { margin-top: 12px; font-size: 18.5px; font-weight: 500; line-height: 1.42; }
 .servico__texto > p:not(.servico__frase) { margin-top: 10px; color: var(--cinza); font-size: 16px; }
 .servico__pe { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: auto; padding-top: 20px; }
-.servico__mini { display: flex; gap: 8px; }
-.servico__mini li { width: 64px; height: 64px; border-radius: 18px; overflow: hidden; background: var(--vazio); }
+/* As miniaturas são botões que mudam a fotografia grande: a que está à vista tem um anel azul (com uma folga branca),
+   as outras um anel cinzento ao passar o rato. Quatro de 64 px; num telemóvel muito estreito encolhem por igual. */
+.servico__mini { display: grid; grid-template-columns: repeat(4, minmax(0, 64px)); gap: 10px; width: 100%; padding: 4px 0 6px; }
+.servico__mini button { display: block; width: 100%; aspect-ratio: 1; border-radius: 18px; overflow: hidden; background: var(--vazio); transition: box-shadow .2s; -webkit-tap-highlight-color: transparent; }
+.servico__mini button[aria-current="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--azul); }
+@media (hover: hover) { .servico__mini button:not([aria-current="true"]):hover { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #c9d3df; } }
+.servico__mini button:focus-visible { outline-offset: 6px; }
 .servico__mini img { width: 100%; height: 100%; object-fit: cover; }
 .servicos-extra { display: flex; align-items: center; gap: 14px; width: fit-content; max-width: min(var(--largura), 100% - 2 * var(--margem)); margin-top: 24px; padding: 14px 24px 14px 14px; border-radius: 999px; background: #fff; box-shadow: var(--sombra); font-size: 17px; line-height: 1.4; }
 .servicos-extra__icone { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--azul-claro); color: var(--azul); flex: none; }
