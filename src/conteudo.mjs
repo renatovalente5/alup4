@@ -20,11 +20,11 @@ export const FACTOS = [
 export const SOBRE = {
   titulo: 'Sobre nós',
   frase: 'Caixilharia de alumínio e PVC, com oficina em Figueiros, no Cadaval.',
-  // o texto do Paulo (Direct, 8 dez 2026: «gostava de colocar la isto»), tal como ele o escreveu
+  // o texto do Paulo (Direct, 8 dez 2026: «gostava de colocar la isto»), na versão curta que o Renato escolheu a 9 dez:
+  // só frases dele, sem o 3.º parágrafo («… há quase três décadas» repetia os 28 anos)
   texto: [
     'Com 28 anos de experiência no setor da caixilharia em alumínio, construímos a nossa reputação com base na qualidade do nosso trabalho, no rigor técnico e no compromisso com cada cliente.',
-    'Trabalhamos com dedicação e atenção ao detalhe em cada projeto, garantindo soluções duráveis, eficientes e com acabamentos de excelência.',
-    'A confiança dos nossos clientes é o reflexo da consistência e profissionalismo que nos definem há quase três décadas.',
+    'Trabalhamos com dedicação e atenção ao detalhe em cada projeto, garantindo soluções duráveis e acabamentos de excelência.',
   ],
   // (sem «Oficina própria, em Figueiros, no Cadaval»: o cartão da oficina, logo abaixo, diz o mesmo com a morada)
   factos: [

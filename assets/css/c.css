@@ -13,7 +13,7 @@
   --entre: clamp(72px, 8.5vw, 120px);
 }
 /* a cápsula acaba a 76 px do topo: as âncoras e o foco param logo abaixo dela */
-html { background: var(--fundo); scroll-padding-top: 92px; }
+html { background: var(--fundo); scroll-padding-top: 108px; } /* abaixo da faixa do cabeçalho (100 px) */
 body { font-family: var(--letra); font-size: 17px; line-height: 1.55; color: var(--tinta); background: var(--fundo); font-variant-numeric: lining-nums; }
 h1, h2, h3 { color: var(--tinta); font-weight: 600; letter-spacing: -0.025em; line-height: 1.08; }
 a { text-decoration-thickness: 1px; text-underline-offset: .18em; }
@@ -41,6 +41,10 @@ main > * { width: min(var(--largura), 100% - 2 * var(--margem)); margin-inline: 
 .topo { position: sticky; top: 12px; z-index: 50; width: min(var(--largura), 100% - 2 * var(--margem)); margin: 12px auto 0; }
 .topo__barra { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; height: 64px; padding: 0 8px 0 22px; border-radius: 999px; background: #fff; box-shadow: var(--sombra); transition: box-shadow .25s; }
 .topo.rolado .topo__barra { box-shadow: var(--sombra-alta); }
+/* Uma faixa da cor do fundo atrás da cápsula, que desvanece por baixo dela: ao descer, o texto e os botões já não
+   espreitam por cima nem dos lados. Fixa e de borda a borda (um 100vw alargava a página onde há barra de deslocamento);
+   a altura é a da cápsula (12 + 64) mais 24 px de desvanecer. */
+.topo::before { content: ''; position: fixed; top: 0; left: 0; right: 0; z-index: 0; height: 100px; background: linear-gradient(to bottom, var(--fundo) calc(100% - 30px), rgb(246 248 251 / 0)); pointer-events: none; }
 .topo__marca { justify-self: start; display: flex; align-items: center; min-height: 48px; border-radius: 12px; }
 .topo__logo { width: 150px; height: auto; }
 .topo__nav { display: flex; gap: 2px; }
@@ -64,6 +68,7 @@ main > * { width: min(var(--largura), 100% - 2 * var(--margem)); margin-inline: 
 .menu__folha .botao { width: 100%; margin-top: 10px; }
 @media (max-width: 999px) {
   .topo__barra { display: flex; justify-content: space-between; height: 60px; padding: 0 8px 0 18px; }
+  .topo::before { height: 96px; }
   .topo__nav, .topo__cta { display: none; }
   .topo__menu { display: inline-flex; }
   .topo__logo { width: 136px; }
