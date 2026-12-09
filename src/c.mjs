@@ -6,11 +6,11 @@
 import { livroReclamacoes } from '../legal-comum/index.mjs';
 import {
   MARCA, SERVICOS, OBRAS, esc, url, icone, foto, video, logotipo, emailUrl, instagramUrl, facebookUrl, tiktokUrl, FORA,
-  nomesServicos, obra, ANO, jpgDe, telUrl,
+  nomesServicos, obra, ANO, jpgDe,
 } from './util.mjs';
 import {
   SOBRE, CONTACTOS, CANAIS, canalHtml, oficinaHtml, identificacaoLinha, formOrcamento, templatesObras, janelaObra,
-  TERMOS, PRIVACIDADE, ERRO, FILTROS, NOTA_CHAMADA, visorHtml, botaoAmpliar,
+  TERMOS, PRIVACIDADE, ERRO, FILTROS, visorHtml, botaoAmpliar,
 } from './conteudo.mjs';
 import { ldInicio, ldMigalhas } from './layout.mjs';
 
@@ -35,6 +35,7 @@ function cabecalho(pg) {
 </header>`;
 }
 
+// O rodapé sem o telefone (os rodapés não levam números: o telefone, com a nota da chamada, está nos Contactos).
 function rodape() {
   return `<footer class="rodape">
   <div class="rodape__topo">
@@ -61,7 +62,6 @@ function rodape() {
       <h2>Contacto</h2>
       <ul>
         <li><a href="${url('/contactos/')}">Pedir orçamento</a></li>
-        <li><a href="${telUrl()}">${esc(MARCA.telefone)}</a> ${NOTA_CHAMADA}</li>
         <li><a href="${emailUrl()}">${esc(MARCA.email)}</a></li>
       </ul>
     </div>
