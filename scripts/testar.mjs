@@ -148,7 +148,7 @@ for (const f of paginas) {
   if (/class="lr-/.test(main) && !/termos/.test(f)) falha(f, 'o Livro de Reclamações só vai no rodapé');
   // as miniaturas dos serviços: botões com nome (o alt da miniatura), a 1.ª é a fotografia grande e é a que está à vista
   for (const [cartao] of h.matchAll(/<article\b[^>]*data-fotos[\s\S]*?<\/article>/g)) {
-    const grande = (cartao.match(/data-fotos-grande>(<img\b[^>]*>)/) || [])[1];
+    const grande = (cartao.match(/data-fotos-grande[^>]*>(<img\b[^>]*>)/) || [])[1];
     const minis = [...cartao.matchAll(/<button\b([^>]*)data-fotos-mini([^>]*)>(<img\b[^>]*>)<\/button>/g)];
     if (!grande || minis.length < 2 || minis.length > 4) { falha(f, `miniaturas mal feitas num serviço: ${cartao.slice(0, 80)}`); continue; }
     const attr = (tag, a) => (tag.match(new RegExp(`\\s${a}="([^"]*)"`)) || [])[1];
@@ -156,6 +156,19 @@ for (const f of paginas) {
     const atuais = minis.filter(([, a, b]) => /aria-current="true"/.test(a + b));
     if (atuais.length !== 1 || atuais[0] !== minis[0] || !/data-principal/.test(minis[0][1] + minis[0][2])) falha(f, 'a 1.ª miniatura devia ser a principal e a única à vista');
     if (attr(minis[0][3], 'srcset') !== attr(grande, 'srcset') || attr(minis[0][3], 'alt') !== attr(grande, 'alt')) falha(f, 'a 1.ª miniatura não é a fotografia grande');
+  }
+  // o visor: um por página que tenha fotografias para abrir; cada uma com o botão redondo (o do teclado) e, no grupo à
+  // volta (ou no <template> dele), as fotografias que se deslizam, com texto alternativo e srcset
+  const abrir = [...h.matchAll(/<figure\b[^>]*data-visor-abrir[^>]*>([\s\S]*?)<\/figure>/g)];
+  const visores = (h.match(/<dialog class="visor" data-visor\b/g) || []).length;
+  if (abrir.length && visores !== 1) falha(f, `${visores} visores numa página com fotografias para abrir (devia ser 1)`);
+  if (!abrir.length && visores) falha(f, 'visor numa página sem fotografias para abrir');
+  for (const [fig, dentro] of abrir) if (!/<button class="ampliar" type="button" aria-label="[^"]+">/.test(dentro)) falha(f, `fotografia do visor sem o botão redondo: ${fig.slice(0, 90)}`);
+  for (const [img] of h.matchAll(/<img\b[^>]*data-visor-foto[^>]*>/g)) {
+    if (!/\salt="[^"]+"/.test(img) || !/\ssrcset="[^"]+"/.test(img)) falha(f, `fotografia do visor sem texto alternativo ou srcset: ${img.slice(0, 90)}`);
+  }
+  for (const [grupo] of h.matchAll(/<div class="painel"[^>]*data-visor-grupo[\s\S]*?<\/template>/g)) {
+    if (!/<template data-visor-fotos><img\b[^>]*data-visor-foto/.test(grupo)) falha(f, 'painel do início sem as fotografias do visor');
   }
 }
 if (!existsSync(join(site, 'assets/css/c.css'))) falha(site, 'falta assets/css/c.css');

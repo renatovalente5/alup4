@@ -174,6 +174,110 @@
     if (m) { var b0 = $('[data-abrir-obra="' + m[1] + '"]'); if (b0) b0.scrollIntoView({ block: 'center' }); abrirObra(m[1], b0); }
   }
 
+  /* ——— o visor: as fotografias inteiras, em ecrã inteiro ———
+     Abre-se ao tocar numa fotografia com [data-visor-abrir] (ou no botão redondo do canto dela). As fotografias são as
+     img[data-visor-foto] do [data-visor-grupo] à volta (ou as do <template data-visor-fotos> dele, no início) e começa-se
+     na tocada ou, nos serviços, na que as miniaturas têm à vista. A fila encaixa uma a uma: o dedo desliza-a, e as
+     setas e as teclas ← → também. Fecha no X, com Esc, com o «voltar» do Android ou a tocar à volta da fotografia; nos
+     serviços, a fotografia grande fica a última que se viu. Carrega-se só a que está à vista e as do lado. */
+  var visor = $('[data-visor]');
+  if (visor && visor.showModal) {
+    var vFila = $('[data-visor-fila]', visor), vConta = $('[data-visor-conta]', visor);
+    var vAnt = $('[data-visor-ant]', visor), vSeg = $('[data-visor-seg]', visor);
+    var vAtual = -1, vAlvo = 0, vTotal = 0, vGrupo = null, vOrigem = null, vRaf = 0;
+
+    var vTamanhos = function () { // o «sizes» de cada uma: a largura com que vai ficar no espaço dela
+      var it = vFila.firstElementChild; if (!it) return;
+      var cs = getComputedStyle(it);
+      var lw = it.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      var lh = it.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      $$('img', vFila).forEach(function (im) {
+        im.sizes = Math.max(1, Math.ceil(Math.min(lw, lh * im.getAttribute('width') / im.getAttribute('height')))) + 'px';
+      });
+    };
+    var vMarcar = function (i) {
+      if (i === vAtual) return;
+      vAtual = i;
+      vConta.innerHTML = '<span aria-hidden="true">' + (i + 1) + ' / ' + vTotal + '</span><span class="sr">Fotografia ' + (i + 1) + ' de ' + vTotal + '</span>';
+      vAnt.setAttribute('aria-disabled', String(i === 0));
+      vSeg.setAttribute('aria-disabled', String(i === vTotal - 1));
+      $$('img', vFila).forEach(function (im, k) { if (Math.abs(k - i) <= 1 && im.loading !== 'eager') im.loading = 'eager'; });
+    };
+    var vIr = function (i, suave) {
+      vAlvo = Math.max(0, Math.min(vTotal - 1, i));
+      vFila.scrollTo({ left: vAlvo * vFila.clientWidth, behavior: suave && !menosMovimento ? 'smooth' : 'auto' });
+    };
+
+    var abrirVisor = function (fig) {
+      if (visor.open) return;
+      var grupo = fig.closest('[data-visor-grupo]') || fig, molde = $('template[data-visor-fotos]', grupo);
+      var fontes = $$('img[data-visor-foto]', molde ? molde.content : grupo);
+      if (!fontes.length) return;
+      var inicio = fontes.indexOf($('img[data-visor-foto]', fig) || $('[aria-current="true"] img[data-visor-foto]', grupo));
+      if (inicio < 0) inicio = 0;
+      vGrupo = grupo; vOrigem = $('.ampliar', fig) || doc.activeElement; vTotal = fontes.length; vAtual = -1;
+      // a que se tocou já está carregada na página: fica de fundo até chegar a grande (sem o retângulo vazio)
+      var vista = $('img:not(.sai)', fig);
+      if (!vista || vista.getAttribute('srcset') !== fontes[inicio].getAttribute('srcset')) vista = null;
+      vFila.innerHTML = '';
+      fontes.forEach(function (f, k) {
+        var it = doc.createElement('div'), im = new Image();
+        it.className = 'visor__item';
+        im.width = +f.getAttribute('width'); im.height = +f.getAttribute('height');
+        im.style.setProperty('--r', String(im.width / im.height));
+        im.alt = f.getAttribute('alt') || '';
+        im.decoding = 'async';
+        im.loading = Math.abs(k - inicio) <= 1 ? 'eager' : 'lazy';
+        var ja = (k === inicio && vista && vista.currentSrc) || f.currentSrc;
+        if (ja) im.style.backgroundImage = 'url("' + ja + '")';
+        it.appendChild(im); vFila.appendChild(it);
+      });
+      visor.classList.toggle('visor--um', vTotal === 1);
+      visor.showModal(); html.classList.add('visor-aberto');
+      visor.focus({ preventScroll: true }); // o foco no próprio visor: as teclas ← → andam e o X só ganha o anel com o Tab
+      vTamanhos(); // já com o visor aberto (mede-se o espaço); o srcset e o src só depois, para irem com o «sizes» certo
+      $$('img', vFila).forEach(function (im, k) { im.srcset = fontes[k].getAttribute('srcset'); im.src = fontes[k].getAttribute('src'); });
+      vIr(inicio, false); vMarcar(inicio);
+    };
+
+    doc.addEventListener('click', function (e) {
+      var fig = e.target.closest && e.target.closest('[data-visor-abrir]');
+      if (fig) abrirVisor(fig);
+    });
+    vFila.addEventListener('scroll', function () {
+      if (vRaf) return;
+      vRaf = requestAnimationFrame(function () {
+        vRaf = 0;
+        var w = vFila.clientWidth; if (!w || !vTotal) return;
+        vMarcar(Math.max(0, Math.min(vTotal - 1, Math.round(vFila.scrollLeft / w))));
+        if (Math.abs(vFila.scrollLeft - vAtual * w) < 2) vAlvo = vAtual; // parou: o dedo pode ter mudado de fotografia
+      });
+    }, { passive: true });
+    vAnt.addEventListener('click', function () { vIr(vAlvo - 1, true); });
+    vSeg.addEventListener('click', function () { vIr(vAlvo + 1, true); });
+    visor.addEventListener('keydown', function (e) {
+      var k = { ArrowLeft: vAlvo - 1, ArrowRight: vAlvo + 1, Home: 0, End: vTotal - 1 }[e.key];
+      if (k === undefined || e.altKey || e.ctrlKey || e.metaKey) return;
+      e.preventDefault(); vIr(k, true);
+    });
+    $('[data-visor-fechar]', visor).addEventListener('click', function () { visor.close(); });
+    visor.addEventListener('click', function (e) { // à volta da fotografia (não nela nem nos botões)
+      if (e.target === visor || e.target === vFila || e.target.classList.contains('visor__item')) visor.close();
+    });
+    window.addEventListener('resize', function () {
+      if (!visor.open) return;
+      vTamanhos(); vFila.scrollTo({ left: vAtual * vFila.clientWidth, behavior: 'auto' }); vAlvo = vAtual;
+    });
+    visor.addEventListener('close', function () {
+      html.classList.remove('visor-aberto');
+      var minis = vGrupo ? $$('[data-fotos-mini]', vGrupo) : [];
+      if (minis[vAtual] && minis[vAtual].getAttribute('aria-current') !== 'true') minis[vAtual].click();
+      vFila.innerHTML = ''; vTotal = 0; vAtual = -1;
+      if (vOrigem && vOrigem.isConnected && vOrigem.focus) vOrigem.focus({ preventScroll: true });
+      vGrupo = vOrigem = null;
+    });
+  }
+
   /* ——— o pedido de orçamento: escreve o email e abre-o (nada fica guardado no site) ——— */
   var form = $('[data-orcamento]');
   if (form) {

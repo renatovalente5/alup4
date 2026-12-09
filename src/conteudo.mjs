@@ -102,14 +102,15 @@ export function formOrcamento({ classe = 'orcamento', titulo = 'O que precisa?' 
 // ——— a galeria de cada trabalho (abre numa janela; o site.js copia o <template>) ———
 export function templatesObras({ classe = 'galeria' } = {}) {
   return OBRAS.map((ob) => {
-    const fotos = ob.fotos.map((n, i) => `<figure class="${classe}__foto${ob.antes === n ? ` ${classe}__foto--antes` : ''}">
-      ${foto(n, { alt: altObra(ob, n, i), sizes: '(min-width: 900px) 56vw, 92vw' })}
+    // cada fotografia abre-se no visor, em ecrã inteiro (com as outras da obra para deslizar)
+    const fotos = ob.fotos.map((n, i) => `<figure class="${classe}__foto${ob.antes === n ? ` ${classe}__foto--antes` : ''}" data-visor-abrir>
+      ${foto(n, { alt: altObra(ob, n, i), sizes: '(min-width: 900px) 56vw, 92vw', atributos: 'data-visor-foto' })}${botaoAmpliar()}
       ${ob.antes === n ? '<figcaption>Antes</figcaption>' : i === 0 && ob.antes ? '<figcaption>Depois</figcaption>' : ''}
     </figure>`).join('');
     const vid = ob.video ? `<figure class="${classe}__foto ${classe}__foto--video">${video(ob.video, { rotulo: `${ob.titulo} em vídeo` })}</figure>` : '';
     const servs = ob.servicos.map((id) => `<li>${esc(servico(id).curto)}</li>`).join('');
     return `<template id="obra-${ob.id}">
-  <div class="${classe}" data-galeria>
+  <div class="${classe}" data-galeria data-visor-grupo>
     <div class="${classe}__fotos">${vid}${fotos}</div>
     <div class="${classe}__texto">
       ${ob.local || ob.data ? `<p class="${classe}__onde">${esc(ondeQuando(ob))}</p>` : ''}
@@ -122,6 +123,23 @@ export function templatesObras({ classe = 'galeria' } = {}) {
 </template>`;
   }).join('\n');
 }
+
+/** O visor (um por página): as fotografias inteiras em ecrã inteiro, a deslizar com o dedo, as setas ou o teclado.
+ *  Abre-se pelo [data-visor-abrir] (o site.js junta as img[data-visor-foto] do [data-visor-grupo] à volta, ou as do
+ *  <template data-visor-fotos> dele) e começa na fotografia tocada ou na que está à vista. O X em cima; em baixo, uma
+ *  cápsula com as setas e o «2 / 4» (só quando há mais do que uma). */
+export const visorHtml = () => `<dialog class="visor" data-visor aria-label="Fotografias" tabindex="-1">
+  <div class="visor__fila" data-visor-fila tabindex="-1"></div>
+  <button class="visor__fechar" type="button" data-visor-fechar aria-label="Fechar">${icone('fechar')}</button>
+  <div class="visor__barra">
+    <button class="visor__seta" type="button" data-visor-ant aria-label="Fotografia anterior">${icone('setaEsq')}</button>
+    <p class="visor__conta" data-visor-conta aria-live="polite"></p>
+    <button class="visor__seta" type="button" data-visor-seg aria-label="Fotografia seguinte">${icone('seta')}</button>
+  </div>
+</dialog>`;
+
+/** O botão redondo no canto de uma fotografia cortada: abre-a inteira no visor. */
+export const botaoAmpliar = () => `<button class="ampliar" type="button" aria-label="Ver a fotografia em grande">${icone('ampliar')}</button>`;
 
 /** A janela onde os trabalhos se abrem (uma por página). */
 export const janelaObra = (classe = 'janela') => `<dialog class="${classe}" data-janela aria-label="Trabalho">

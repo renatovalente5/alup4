@@ -10,7 +10,7 @@ import {
 } from './util.mjs';
 import {
   SOBRE, CONTACTOS, CANAIS, canalHtml, oficinaHtml, identificacaoLinha, formOrcamento, templatesObras, janelaObra,
-  TERMOS, PRIVACIDADE, ERRO, FILTROS, NOTA_CHAMADA,
+  TERMOS, PRIVACIDADE, ERRO, FILTROS, NOTA_CHAMADA, visorHtml, botaoAmpliar,
 } from './conteudo.mjs';
 import { ldInicio, ldMigalhas } from './layout.mjs';
 
@@ -127,8 +127,9 @@ function inicio() {
     : `<figure class="tira tira--video">${video('oficina', { prioridade: true, rotulo: 'Um portão de alumínio a ser acabado na oficina da Alup4' })}</figure>`)).join('');
 
   const separadores = SERVICOS.map((s, i) => `<button type="button" role="tab" id="sep-${s.id}" data-separador="${s.id}" aria-controls="painel-${s.id}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''}>${esc(s.curto)}</button>`).join('');
-  const paineis = SERVICOS.map((s, i) => `<div class="painel" id="painel-${s.id}" role="tabpanel" aria-labelledby="sep-${s.id}" data-painel="${s.id}"${i ? ' hidden' : ''}>
-    <figure class="painel__foto">${foto(s.foto, { alt: s.alt, sizes: '(min-width: 1000px) 580px, 92vw' })}</figure>
+  const paineis = SERVICOS.map((s, i) => `<div class="painel" id="painel-${s.id}" role="tabpanel" aria-labelledby="sep-${s.id}" data-painel="${s.id}" data-visor-grupo${i ? ' hidden' : ''}>
+    <figure class="painel__foto" data-visor-abrir>${foto(s.foto, { alt: s.alt, sizes: '(min-width: 1000px) 580px, 92vw' })}${botaoAmpliar()}</figure>
+    <template data-visor-fotos>${fotosDoServico(s).map(([f, alt]) => foto(f, { alt, atributos: 'data-visor-foto' })).join('')}</template>
     <div class="painel__texto">
       <h3>${esc(s.nome)}</h3>
       <p class="painel__frase">${esc(s.frase)}</p>
@@ -170,7 +171,8 @@ function inicio() {
     </div>
   </div>
   <ul class="obras-fila" data-fila-lista>${OBRAS_INICIO.map(([id, capa]) => `<li>${cartaoObra(obra(id), { capa, sizes: '(min-width: 1000px) 250px, (min-width: 600px) 40vw, 64vw' })}</li>`).join('')}</ul>
-</section>`;
+</section>
+${visorHtml()}`;
 }
 
 // ——— páginas de dentro ———
@@ -182,15 +184,16 @@ const altFoto = (s, f) => {
   if (!alt) throw new Error(`Falta o texto alternativo de ${f} em «${s.id}» (content/servicos.json, altFotos)`);
   return alt;
 };
+const fotosDoServico = (s) => [[s.foto, s.alt], ...s.fotos.slice(0, 3).map((f) => [f, altFoto(s, f)])];
 const miniaturas = (s) => {
   if (!s.fotos.length) return '';
-  const todas = [[s.foto, s.alt], ...s.fotos.slice(0, 3).map((f) => [f, altFoto(s, f)])];
-  return `<ul class="servico__mini" aria-label="Fotografias">${todas.map(([f, alt], i) => `<li><button type="button" data-fotos-mini${i ? '' : ' data-principal aria-current="true"'}>${foto(f, { alt, sizes: '64px' })}</button></li>`).join('')}</ul>`;
+  return `<ul class="servico__mini" aria-label="Fotografias">${fotosDoServico(s).map(([f, alt], i) => `<li><button type="button" data-fotos-mini${i ? '' : ' data-principal aria-current="true"'}>${foto(f, { alt, sizes: '64px', atributos: 'data-visor-foto' })}</button></li>`).join('')}</ul>`;
 };
 
 function servicos() {
-  const cartoes = SERVICOS.map((s) => `<article class="servico" id="${s.id}" aria-labelledby="t-${s.id}"${s.fotos.length ? ' data-fotos' : ''}>
-  <figure class="servico__foto"${s.fotos.length ? ' data-fotos-grande' : ''}>${foto(s.foto, { alt: s.alt, sizes: '(min-width: 1000px) 530px, (min-width: 800px) 46vw, 92vw' })}</figure>
+  // a fotografia grande abre o visor (com as das miniaturas, a começar na que está à vista; sem miniaturas, ela própria)
+  const cartoes = SERVICOS.map((s) => `<article class="servico" id="${s.id}" aria-labelledby="t-${s.id}" data-visor-grupo${s.fotos.length ? ' data-fotos' : ''}>
+  <figure class="servico__foto"${s.fotos.length ? ' data-fotos-grande' : ''} data-visor-abrir>${foto(s.foto, { alt: s.alt, sizes: '(min-width: 1000px) 530px, (min-width: 800px) 46vw, 92vw', atributos: s.fotos.length ? '' : 'data-visor-foto' })}${botaoAmpliar()}</figure>
   <div class="servico__texto">
     <h2 id="t-${s.id}">${esc(s.nome)}</h2>
     <p class="servico__frase">${esc(s.frase)}</p>
@@ -203,7 +206,8 @@ function servicos() {
 </article>`).join('\n');
   return `${topoPagina('Serviços', 'Alumínio e PVC à medida de cada obra: fabricamos na nossa oficina e somos nós que montamos.')}
 <div class="servicos">${cartoes}</div>
-<p class="servicos-extra"><span class="servicos-extra__icone">${icone('rede')}</span><span>Também fazemos <strong>${esc(MARCA.tambem)}</strong>.</span></p>`;
+<p class="servicos-extra"><span class="servicos-extra__icone">${icone('rede')}</span><span>Também fazemos <strong>${esc(MARCA.tambem)}</strong>.</span></p>
+${visorHtml()}`;
 }
 
 function trabalhos() {
@@ -215,23 +219,25 @@ function trabalhos() {
 <ul class="obras-grelha" data-obras>${OBRAS.map((o) => `<li data-tags="${o.servicos.join(' ')}">${cartaoObra(o, { botao: true, sizes: '(min-width: 1000px) 350px, 45vw' })}</li>`).join('')}</ul>
 <p class="obras-vazio" data-obras-vazio hidden>Ainda não há trabalhos destes aqui.</p>
 ${templatesObras({ classe: 'galeria' })}
-${janelaObra('janela')}`;
+${janelaObra('janela')}
+${visorHtml()}`;
 }
 
 function sobre() {
   const larg = '(min-width: 1000px) 310px, 31vw';
   return `${topoPagina(SOBRE.titulo, SOBRE.frase)}
-<div class="sobre-fotos">
-  <figure class="sobre-fotos__foto">${foto('portao-madeira-montagem', { alt: 'Um portão com réguas a imitar madeira a ser montado na oficina', sizes: larg })}</figure>
+<div class="sobre-fotos" data-visor-grupo>
+  <figure class="sobre-fotos__foto" data-visor-abrir>${foto('portao-madeira-montagem', { alt: 'Um portão com réguas a imitar madeira a ser montado na oficina', sizes: larg, atributos: 'data-visor-foto' })}${botaoAmpliar()}</figure>
   <figure class="sobre-fotos__foto">${video('soldadura', { rotulo: 'A soldar o escadote de alumínio na oficina' })}</figure>
-  <figure class="sobre-fotos__foto">${foto('portoes-por-lacar', { alt: 'Portões de alumínio acabados de soldar, prontos para ir lacar', sizes: larg })}</figure>
+  <figure class="sobre-fotos__foto" data-visor-abrir>${foto('portoes-por-lacar', { alt: 'Portões de alumínio acabados de soldar, prontos para ir lacar', sizes: larg, atributos: 'data-visor-foto' })}${botaoAmpliar()}</figure>
 </div>
 <section class="sobre" aria-label="A Alup4">
   <div class="sobre__texto">${SOBRE.texto.map((t) => `<p>${esc(t)}</p>`).join('')}</div>
   <ul class="sobre__factos">${SOBRE.factos.map((f, i) => `<li><span class="sobre__icone">${icone(['oficina', 'janela', 'regua'][i])}</span><strong>${esc(f.t)}</strong><span>${esc(f.d)}</span></li>`).join('')}</ul>
   <p class="sobre__onde">${esc(SOBRE.onde)}</p>
   ${oficinaHtml('oficina')}
-</section>`;
+</section>
+${visorHtml()}`;
 }
 
 function contactos() {

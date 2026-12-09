@@ -93,6 +93,7 @@ const ICONES = {
   regua: `<path d="M3.5 15.5l12-12 5 5-12 12z" ${T}/><path d="M7.5 11.5l2 2M10.5 8.5l1.5 1.5M13.5 5.5l2 2" ${T}/>`,
   play: '<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>',
   mais: `<path d="M12 5v14M5 12h14" ${T}/>`,
+  ampliar: `<path d="M14.5 4.5h5v5M9.5 19.5h-5v-5M19.5 4.5l-6 6M4.5 19.5l6-6" ${T}/>`,
   rede: `<rect x="4.5" y="4.5" width="15" height="15" rx="1.5" ${T}/><path d="M4.5 9.5h15M4.5 14.5h15M9.5 4.5v15M14.5 4.5v15" fill="none" stroke="currentColor" stroke-width="1"/>`,
 };
 export const icone = (nome, classe = 'icone') => `<svg class="${classe}" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">${ICONES[nome]}</svg>`;

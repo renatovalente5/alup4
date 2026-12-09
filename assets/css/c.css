@@ -244,6 +244,48 @@ ul.obras-fila { display: grid; grid-auto-flow: column; grid-auto-columns: calc((
   .galeria__foto { border-radius: 20px; }
 }
 
+/* O visor: a fotografia inteira, em ecrã inteiro, sobre um fundo quase preto. Abre-se ao tocar numa fotografia com
+   [data-visor-abrir] (cursor de lupa) ou no botão redondo do canto dela, que é o que o teclado e os leitores de ecrã
+   usam. As fotografias ficam numa fila que encaixa uma a uma (o dedo desliza-a; as setas e as teclas ← → também), cada
+   uma do maior tamanho que cabe entre o X e a cápsula de baixo (100cqw/100cqh do espaço dela, com a proporção em --r). */
+[data-visor-abrir] { position: relative; cursor: zoom-in; }
+.ampliar { position: absolute; right: 12px; bottom: 12px; z-index: 2; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: rgb(255 255 255 / .92); box-shadow: 0 1px 2px rgb(15 27 42 / .12), 0 6px 16px -6px rgb(15 27 42 / .4); color: var(--tinta); transition: transform .2s ease, background-color .2s; -webkit-tap-highlight-color: transparent; }
+.ampliar::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; }
+.ampliar .icone { width: 18px; height: 18px; }
+@media (hover: hover) { [data-visor-abrir]:hover .ampliar { transform: scale(1.08); background: #fff; } }
+.galeria__foto .ampliar { right: 14px; bottom: 14px; }
+
+html.visor-aberto { overflow: hidden; }
+.visor { width: 100%; height: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: transparent; color: #fff; animation: visor-entra .22s ease-out; }
+.visor::backdrop { background: rgb(5 9 16 / .95); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); animation: visor-entra .22s ease-out; }
+@keyframes visor-entra { from { opacity: 0; } }
+.visor__fila { display: flex; height: 100%; overflow-x: auto; overflow-y: hidden; overscroll-behavior: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.visor__fila::-webkit-scrollbar { display: none; }
+.visor:focus-visible, .visor__fila:focus-visible { outline: none; }
+.visor__item { flex: 0 0 100%; display: grid; place-items: center; min-width: 0; padding: 76px 24px 96px; container-type: size; scroll-snap-align: center; scroll-snap-stop: always; cursor: zoom-out; }
+.visor--um .visor__item { padding-bottom: 76px; }
+.visor__item img { max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 14px; background: rgb(255 255 255 / .06) center / cover no-repeat; cursor: default; }
+@supports (width: 1cqw) { .visor__item img { width: min(100cqw, 100cqh * var(--r, 1)); max-height: none; } }
+.visor__fechar { position: absolute; top: max(16px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); z-index: 2; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: rgb(255 255 255 / .14); color: #fff; transition: background-color .2s; }
+.visor__barra { position: absolute; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); z-index: 2; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: rgb(255 255 255 / .12); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); transform: translateX(-50%); }
+.visor--um .visor__barra { display: none; }
+.visor__seta { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; color: #fff; transition: background-color .2s, opacity .2s; -webkit-tap-highlight-color: transparent; }
+.visor__seta[aria-disabled="true"] { opacity: .32; cursor: default; }
+@media (hover: hover) {
+  .visor__fechar:hover { background: rgb(255 255 255 / .24); }
+  .visor__seta:not([aria-disabled="true"]):hover { background: rgb(255 255 255 / .14); }
+}
+.visor__conta { min-width: 56px; text-align: center; font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+.visor :focus-visible { outline-color: #fff; }
+@media (max-width: 599px) {
+  .visor__item { padding: 68px 0 88px; }
+  .visor--um .visor__item { padding-bottom: 68px; }
+  .visor__item img { border-radius: 0; }
+  .visor__fechar { top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); }
+  .ampliar { right: 10px; bottom: 10px; width: 38px; height: 38px; }
+  .ampliar::after { inset: -5px; }
+}
+
 /* sobre nós: uma coluna estreita ao centro */
 .sobre-fotos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; max-width: 960px; }
 .sobre-fotos__foto { aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; background: var(--vazio); }
