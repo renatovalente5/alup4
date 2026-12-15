@@ -5,12 +5,13 @@ Cadaval — janelas, portas, portões, portas seccionadas, gradeamentos, pérgol
 deles e montados por eles. Telefone 918 742 693 (com a nota «Chamada para rede móvel nacional»), e o pedido de
 orçamento escreve o email e abre-o.
 
-- Endereço: https://alup4.pt (variável do repositório `SITE_URL`; sem ela, https://renatovalente5.github.io/alup4/).
-  O `scripts/endereco.mjs` explica as regras do endereço.
+- Endereço: https://alup4.pt (variável do repositório `SITE_URL`). O `scripts/endereco.mjs` explica as regras do endereço.
+- Alojamento: desde 14 dez 2026 num Worker da Cloudflare só de ficheiros, `alup4-site`, na rota `alup4.pt/*`
+  (`.github/workflows/publicar.yml`; antes o GitHub Pages).
 - Google: no domínio o site abre-se aos motores de busca (`--final=sim`): `robots.txt` com o mapa do site,
   `sitemap.xml` das 5 páginas (datas do git), canonical, noindex só nas legais e na 404, os dados da empresa
   (schema.org, iguais aos da ficha do Google Maps: `content/marca.json`), o `BingSiteAuth.xml` e a chave do IndexNow
-  (o workflow avisa o Bing das páginas mudadas depois de publicar). No endereço do GitHub Pages é uma
+  (o workflow avisa o Bing das páginas mudadas depois de publicar). Sem `SITE_URL` é uma
   pré-visualização: noindex e `robots.txt` fechado. Títulos ≤ 60 letras e descrições ≤ 160 (o `testar.mjs` confere).
 - Desenho: a proposta C «Medida» (cinzento-azulado muito claro, cabeçalho em cápsula a flutuar, faixa de 5 imagens,
   serviços em separadores; Host Grotesk), a que o Paulo escolheu a 6 dez 2026, na raiz e sozinha. A A «Perfil» e a

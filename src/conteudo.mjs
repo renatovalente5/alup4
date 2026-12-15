@@ -176,7 +176,7 @@ ${identificacao()}
   <li><strong>Este site</strong> não usa cookies nem estatísticas. O formulário do orçamento não guarda nada: só escreve o email e <span class="sem-quebra">abre-o</span> no seu programa de email, onde decide se o envia.</li>
 </ul>
 <h2>A quem os damos</h2>
-${destinatariosHtml({ alojamento: 'github-pages', email: 'microsoft', instagram: true, facebookPage: true }, { formato: 'lista' })}
+${destinatariosHtml({ alojamento: 'cloudflare', dns: 'cloudflare', email: 'microsoft', instagram: true, facebookPage: true }, { formato: 'lista' })}
 <h2>Os seus direitos</h2>
 <div class="direitos">
 <p>Pode exercer os seus direitos por email (<a href="mailto:${esc(MARCA.email)}">${esc(MARCA.email)}</a>) ou pelo telefone <a href="${telUrl()}">${esc(MARCA.telefone)}</a> ${NOTA_CHAMADA}. Respondemos no prazo de um mês (RGPD, art. 12.º, n.º 3).</p>
