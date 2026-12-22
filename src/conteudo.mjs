@@ -173,7 +173,7 @@ ${identificacao()}
 <ul>
   <li><strong>Pedidos de orçamento e mensagens:</strong> o nome, o contacto, o local da obra, as medidas, as fotografias e o que nos diz ao telefone ou nos escreve por email, no Instagram ou no Facebook, para responder e fazer o orçamento (diligências pré-contratuais). Guardamos estas mensagens até 12 meses depois da última troca.</li>
   <li><strong>Trabalhos:</strong> o nome, a morada da obra, o contacto e o NIF, para fazer o trabalho e passar as faturas (execução do contrato e obrigações fiscais). As faturas guardam-se 10 anos, como a lei fiscal obriga.</li>
-  <li><strong>Este site</strong> não usa cookies nem estatísticas. O formulário do orçamento não guarda nada: só escreve o email e <span class="sem-quebra">abre-o</span> no seu programa de email, onde decide se o envia.</li>
+  <li><strong>Este site</strong> não usa cookies. Para saber quantas visitas tem, contamos as páginas vistas no próprio site, sem guardar nada no seu browser nem o endereço IP: só a página, de onde veio a visita (por exemplo, do Google) e o país (interesse legítimo). O formulário do orçamento não guarda nada: só escreve o email e <span class="sem-quebra">abre-o</span> no seu programa de email, onde decide se o envia.</li>
 </ul>
 <h2>A quem os damos</h2>
 ${destinatariosHtml({ alojamento: 'cloudflare', dns: 'cloudflare', email: 'microsoft', instagram: true, facebookPage: true }, { formato: 'lista' })}

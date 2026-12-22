@@ -1,5 +1,8 @@
 /* Alup4 — o pouco de JavaScript que as três propostas partilham (tudo funciona sem ele, menos o formulário,
    que sem JavaScript abre o email com o assunto «Pedido de orçamento»). */
+/* As visitas do site: a página e de onde se veio, sem cookies nem nada guardado no browser. */
+try { if (!navigator.webdriver) navigator.sendBeacon('/visita', JSON.stringify({ c: location.pathname, o: document.referrer ? new URL(document.referrer).hostname : '' })); } catch (e) { /* contar nunca estraga a página */ }
+
 (function () {
   'use strict';
   var doc = document, html = doc.documentElement;
