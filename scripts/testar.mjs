@@ -10,6 +10,7 @@ import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { procurarFrasesProibidas } from '../legal-comum/index.mjs';
+import { conferirAssinatura } from '../src/assinatura-r-digital.mjs';
 import { REENCAMINHAR } from '../src/reencaminhar.mjs';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -136,6 +137,7 @@ for (const f of paginas) {
   if (!rodape) falha(f, 'sem rodapé');
   if (/504249495|Quinta dos Caniços|Lote C|Fração C/.test(rodape)) falha(f, 'o rodapé leva os dados da empresa (vão nos Contactos, Termos e Privacidade)');
   if (!/Livro de Reclamações/.test(rodape)) falha(f, 'sem o Livro de Reclamações no rodapé');
+  for (const e of conferirAssinatura(h)) falha(f, e);
   const depois = h.slice(h.indexOf('</footer>') + 9).replace(/<aside class="propostas"[\s\S]*?<\/aside>/, '').replace(/\s+/g, '');
   if (depois !== '</body></html>') falha(f, `há coisas depois do rodapé: ${depois.slice(0, 60)}`);
   if (/<aside class="propostas"/.test(h)) falha(f, 'com uma só proposta não há barrinha das propostas');

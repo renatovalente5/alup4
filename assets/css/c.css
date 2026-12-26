@@ -425,10 +425,11 @@ html.visor-aberto { overflow: hidden; }
 .rodape__col li { display: flex; flex-wrap: wrap; align-items: center; column-gap: 6px; min-height: 44px; color: var(--cinza); font-size: 15px; }
 .rodape__col a { display: inline-flex; align-items: center; min-height: 44px; color: var(--cinza); text-decoration: none; overflow-wrap: anywhere; transition: color .2s; }
 .rodape__col a:hover { color: var(--azul); }
-.rodape__fim { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; padding: 10px 0 calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--linha); color: var(--cinza); font-size: 14px; }
+.rodape__fim { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; padding: 10px 0 14px; border-top: 1px solid var(--linha); color: var(--cinza); font-size: 14px; }
 .rodape__fim nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
 .rodape__fim a { display: inline-flex; align-items: center; min-height: 44px; color: var(--cinza); text-decoration: none; }
 .rodape__fim a:hover { color: var(--tinta); text-decoration: underline; }
+.assinatura-rd { margin-inline: calc(-1 * clamp(22px, 4vw, 48px)); color: var(--cinza); font-size: 14px; } /* de um lado ao outro do cartão */
 @media (max-width: 799px) {
   .rodape__topo { flex-direction: column; align-items: flex-start; }
   .rodape__marca { flex-direction: column; align-items: flex-start; }

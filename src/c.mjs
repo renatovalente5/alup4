@@ -13,6 +13,7 @@ import {
   TERMOS, PRIVACIDADE, ERRO, FILTROS, visorHtml, botaoAmpliar,
 } from './conteudo.mjs';
 import { ldInicio, ldMigalhas } from './layout.mjs';
+import { assinatura } from './assinatura-r-digital.mjs';
 
 const NAV = [['/servicos/', 'Serviços'], ['/trabalhos/', 'Trabalhos'], ['/sobre/', 'Sobre nós'], ['/contactos/', 'Contactos']];
 const atual = (pg, c) => (pg.caminho === c ? ' aria-current="page"' : '');
@@ -70,6 +71,7 @@ function rodape() {
     <p class="rodape__copy">© ${ANO} ${esc(MARCA.nome)}</p>
     <nav class="rodape__legais" aria-label="Informação legal"><a href="${url('/termos/')}">Termos e condições</a><a href="${url('/privacidade/')}">Política de privacidade</a>${livroReclamacoes()}</nav>
   </div>
+  ${assinatura()}
 </footer>`;
 }
 
