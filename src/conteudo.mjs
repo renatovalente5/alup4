@@ -1,7 +1,7 @@
 // O conteúdo que as três propostas partilham (cada uma arruma-o à sua maneira): os textos da marca, o pedido de
 // orçamento por email, a galeria de cada trabalho e as páginas legais. Tudo vem do Instagram e do Facebook da Alup4 e
 // do registo da empresa (fontes em content/*.json). A identificação NÃO vai no rodapé: Contactos, Termos e Privacidade.
-import { ralHtml, destinatariosHtml, DIREITOS, CNPD_URL, LIVRO_URL, notaChamada } from '../legal-comum/index.mjs';
+import { ralHtml, destinatariosHtml, frasePaginaMeta, DIREITOS, CNPD_URL, LIVRO_URL, notaChamada } from '../legal-comum/index.mjs';
 import {
   MARCA, SERVICOS, OBRAS, esc, url, emailUrl, instagramUrl, mensagemInstagramUrl, facebookUrl, mapaUrl, FORA, telUrl,
   icone, foto, video, servico, ondeQuando, altObra, nomesServicos, quandoLongo,
@@ -176,7 +176,8 @@ ${identificacao()}
   <li><strong>Este site</strong> não usa cookies. Para saber quantas visitas tem, contamos as páginas vistas no próprio site, sem guardar nada no seu browser nem o endereço IP: só a página, de onde veio a visita (por exemplo, do Google) e o país (interesse legítimo). O formulário do orçamento não guarda nada: só escreve o email e <span class="sem-quebra">abre-o</span> no seu programa de email, onde decide se o envia.</li>
 </ul>
 <h2>A quem os damos</h2>
-${destinatariosHtml({ alojamento: 'cloudflare', dns: 'cloudflare', email: 'microsoft', instagram: true, facebookPage: true }, { formato: 'lista' })}
+${destinatariosHtml({ alojamento: 'cloudflare', dns: 'cloudflare', email: 'microsoft', instagram: true, facebookPage: true, manutencao: { nome: 'R-Digital' } }, { formato: 'lista' })}
+<p>${esc(frasePaginaMeta({ facebook: true, instagram: true }))}</p>
 <h2>Os seus direitos</h2>
 <div class="direitos">
 <p>Pode exercer os seus direitos por email (<a href="mailto:${esc(MARCA.email)}">${esc(MARCA.email)}</a>) ou pelo telefone <a href="${telUrl()}">${esc(MARCA.telefone)}</a> ${NOTA_CHAMADA}. Respondemos no prazo de um mês (RGPD, art. 12.º, n.º 3).</p>
